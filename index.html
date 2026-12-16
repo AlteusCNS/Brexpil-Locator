@@ -3,132 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brexpil • Pharmacy Finder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <title>Brexpil Chemist Directory</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg-page: #edf5f1;
+      --bg-canvas: #f2f7f5;
       --surface: #ffffff;
-      --surface-soft: #f5faf8;
-      --border: #d8e9e2;
-      --accent-emerald: #0f7657;
-      --accent-emerald-dark: #0a563f;
-      --accent-mint-soft: #dff7ec;
+      --surface-soft: #f7fbf9;
+      --border: #d8e7e0;
       --text-primary: #102a25;
-      --text-secondary: #526e66;
-      --badge-green-bg: #dff7ec;
-      --badge-green-text: #0c6b4d;
-      --badge-amber-bg: #fef3c7;
-      --badge-amber-text: #92400e;
+      --text-secondary: #4e6962;
+      --accent-emerald: #0f7657;
+      --accent-emerald-dark: #09523c;
+      --badge-green-bg: #e3f5ed;
+      --badge-green-text: #0b6349;
+      --badge-amber-bg: #fff4db;
+      --badge-amber-text: #946200;
     }
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-page);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-canvas);
       color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
     }
     .app-shell {
-      width: 100%;
       max-width: 480px;
+      margin: 0 auto;
       min-height: 100vh;
-      background: var(--surface-soft);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 40px rgba(16, 42, 37, 0.08);
+      background: var(--bg-canvas);
       border-left: 1px solid var(--border);
       border-right: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(16, 42, 37, 0.06);
+      display: flex;
+      flex-direction: column;
     }
     .app-topbar {
       background: var(--surface);
-      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 600;
     }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
     .brand-logo img {
-      height: 28px;
+      height: 30px;
       width: auto;
-      object-fit: contain;
       display: block;
     }
     .topbar-right {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .hq-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: var(--badge-green-bg);
-      color: var(--badge-green-text);
-      padding: 5px 9px;
-      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--badge-green-bg);
+      color: var(--badge-green-text);
+      padding: 5px 8px;
+      border-radius: 999px;
     }
     .hq-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #10b981;
+      background: var(--accent-emerald);
     }
     .icon-btn {
-      background: var(--surface-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
+      background: var(--surface-soft);
       color: var(--text-primary);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 8px;
       cursor: pointer;
     }
     .icon-btn.emerald {
       background: var(--accent-emerald);
-      border-color: var(--accent-emerald);
       color: #ffffff;
-    }
-    .icon-btn:hover {
       border-color: var(--accent-emerald);
     }
     .app-body {
-      flex: 1;
-      padding: 12px 14px 24px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 11px;
+      flex: 1;
     }
     .control-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
-      box-shadow: 0 2px 8px rgba(16, 42, 37, 0.03);
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -136,85 +116,73 @@
     .loc-row {
       display: flex;
       gap: 8px;
-      align-items: center;
     }
     .btn-gps {
       background: var(--accent-emerald);
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .btn-gps:hover {
-      background: var(--accent-emerald-dark);
     }
     .locality-select {
       flex: 1;
-      min-width: 0;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 500;
-      outline: none;
     }
     .status-banner {
-      font-size: 11.5px;
-      color: var(--text-secondary);
       background: #eef8f3;
-      padding: 6px 10px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      border: 1px solid #cce7da;
+      color: var(--accent-emerald-dark);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 9px;
     }
     .status-banner.error {
-      background: #fef2f2;
-      color: #991b1b;
+      background: #fff2f2;
+      border-color: #f6cccc;
+      color: #9f1239;
     }
     .filter-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
     }
     .search-input {
       flex: 1;
-      min-width: 130px;
+      min-width: 140px;
       padding: 8px 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 12.5px;
-      outline: none;
-      background: var(--surface);
+      background: var(--surface-soft);
+      font-size: 12px;
       color: var(--text-primary);
-    }
-    .search-input:focus {
-      border-color: var(--accent-emerald);
     }
     .radius-pills {
       display: flex;
       gap: 4px;
     }
     .r-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 6px 8px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
       cursor: pointer;
     }
     .r-pill.active {
@@ -224,8 +192,10 @@
     }
     .toggle-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 11.5px;
       color: var(--text-secondary);
       padding-top: 2px;
@@ -523,7 +493,6 @@
       justify-content: space-between;
       align-items: center;
     }
-    /* Add Chemist Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -576,7 +545,7 @@
       color: var(--text-secondary);
       margin-bottom: 3px;
     }
-    .field-input, .field-select {
+    .field-input {
       width: 100%;
       padding: 8px 10px;
       border-radius: 9px;
@@ -587,9 +556,28 @@
       background: var(--surface-soft);
       outline: none;
     }
-    .field-input:focus, .field-select:focus {
+    .field-input:focus {
       border-color: var(--accent-emerald);
       background: #ffffff;
+    }
+    .detected-loc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .btn-inline-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent-emerald);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
     }
     .gps-bar {
       display: flex;
@@ -667,19 +655,6 @@
           </button>
           <select class="locality-select" id="localitySelect" aria-label="Select Locality">
             <option value="ALL">All Locations (Center)</option>
-            <option value="Barrackpore">Barrackpore Town</option>
-            <option value="Sodepur">Sodepur</option>
-            <option value="Khardaha">Khardaha</option>
-            <option value="Titagarh">Titagarh</option>
-            <option value="Belghoria">Belghoria</option>
-            <option value="Shyamnagar">Shyamnagar</option>
-            <option value="Anandapuri">Anandapuri</option>
-            <option value="Nimta">Nimta</option>
-            <option value="Rahara">Rahara</option>
-            <option value="Ichapur">Ichapur</option>
-            <option value="Panihati">Panihati</option>
-            <option value="Agarpara">Agarpara</option>
-            <option value="Birati">Birati</option>
           </select>
         </div>
         <div class="status-banner" id="statusBanner">
@@ -749,22 +724,8 @@
         <form id="addChemistForm" class="form-grid">
           <div class="form-row-2">
             <div>
-              <label class="field-label" for="newHq">Locality / Area *</label>
-              <select id="newHq" class="field-select" required>
-                <option value="Barrackpore">Barrackpore</option>
-                <option value="Sodepur">Sodepur</option>
-                <option value="Khardaha">Khardaha</option>
-                <option value="Titagarh">Titagarh</option>
-                <option value="Belghoria">Belghoria</option>
-                <option value="Shyamnagar">Shyamnagar</option>
-                <option value="Anandapuri">Anandapuri</option>
-                <option value="Nimta">Nimta</option>
-                <option value="Rahara">Rahara</option>
-                <option value="Ichapur">Ichapur</option>
-                <option value="Panihati">Panihati</option>
-                <option value="Agarpara">Agarpara</option>
-                <option value="Birati">Birati</option>
-              </select>
+              <label class="field-label" for="newName">Chemist Name *</label>
+              <input type="text" id="newName" class="field-input" placeholder="e.g., Maa Pharmacy" required />
             </div>
             <div>
               <label class="field-label" for="newMobile">Mobile</label>
@@ -772,17 +733,21 @@
             </div>
           </div>
           <div>
-            <label class="field-label" for="newName">Chemist Name *</label>
-            <input type="text" id="newName" class="field-input" placeholder="e.g., Maa Pharmacy" required />
+            <label class="field-label" for="newShopAddr">Shop Address / Landmark *</label>
+            <input type="text" id="newShopAddr" class="field-input" placeholder="e.g., 18 Ballygunge Circular Rd, Kolkata" required />
           </div>
           <div class="form-row-2">
             <div>
-              <label class="field-label" for="newShopAddr">Shop Address / Landmark</label>
-              <input type="text" id="newShopAddr" class="field-input" placeholder="Road, more, landmark" />
+              <label class="field-label" for="newPin">PIN Code</label>
+              <input type="text" id="newPin" class="field-input" placeholder="e.g., 700019" />
             </div>
             <div>
-              <label class="field-label" for="newPin">PIN Code</label>
-              <input type="text" id="newPin" class="field-input" placeholder="e.g., 700120" />
+              <label class="field-label" for="newLocality">Locality (Auto-Detected / Editable)</label>
+              <input type="text" id="newLocality" class="field-input" placeholder="Detected from address..." />
+              <div class="detected-loc-meta">
+                <span id="detectedLocalitySource">Type address to detect</span>
+                <button type="button" class="btn-inline-link" id="btnDetectNow">Detect</button>
+              </div>
             </div>
           </div>
           <div>
@@ -830,12 +795,66 @@
       Birati: { lat: 22.6630, lng: 88.4220, label: 'Birati' }
     };
 
+    const LOCALITY_ALIASES = {
+      Barrackpore: ['barrackpore', 'barrackpur', 'chakraborty para', 'wireless', 'talpukur', 'nonachandanpukur', 'nona chandanpukur'],
+      Sodepur: ['sodepur', 'sodpur', 'ghola', 'girja more', 'hb town', 'deshbandhu nagar', 'desbondhu nagar'],
+      Khardaha: ['khardaha', 'khardah', 'sukchar', 'pansila'],
+      Titagarh: ['titagarh', 'titaghar', 'raja super market'],
+      Belghoria: ['belghoria', 'padmapukur', 'umesh mukherjee'],
+      Shyamnagar: ['shyamnagar', 'ghosh para', 'nehru market', 'nehuru market', 'kapte', 'kapty', 'garshyamnagar'],
+      Anandapuri: ['anandapuri'],
+      Nimta: ['nimta', 'nandan nagar'],
+      Rahara: ['rahara', 'kallyan nagar', 'kalyan nagar'],
+      Ichapur: ['ichapur', 'ichapore', 'nawabganj', 'store bazar'],
+      Panihati: ['panihati', 'natagarh', 'nataghar'],
+      Agarpara: ['agarpara'],
+      Birati: ['birati']
+    };
+
+    const PIN_TO_LOCALITY = {
+      '700120': 'Barrackpore',
+      '700122': 'Barrackpore',
+      '700123': 'Barrackpore',
+      '700110': 'Sodepur',
+      '700114': 'Sodepur',
+      '700115': 'Sodepur',
+      '700111': 'Sodepur',
+      '700116': 'Khardaha',
+      '700117': 'Khardaha',
+      '700118': 'Rahara',
+      '700112': 'Rahara',
+      '700119': 'Titagarh',
+      '700056': 'Belghoria',
+      '700083': 'Belghoria',
+      '743127': 'Shyamnagar',
+      '742137': 'Shyamnagar',
+      '700049': 'Nimta',
+      '743144': 'Ichapur',
+      '700113': 'Panihati',
+      '700109': 'Agarpara',
+      '700051': 'Birati'
+    };
+
+    const IGNORED_AREA_NAMES = new Set([
+      'kolkata', 'calcutta', 'west bengal', 'india', 'presidency division',
+      'north 24 parganas', 'south 24 parganas', 'howrah', 'hooghly', 'nadia'
+    ]);
+
     let userLat = LOCALITY_CENTERS.ALL.lat;
     let userLng = LOCALITY_CENTERS.ALL.lng;
     let isLiveGps = false;
     let watchId = null;
     let maxRadiusKm = 999;
     let selectedChemistId = null;
+    let manualLocalityOverride = false;
+    let addressDetectTimer = null;
+
+    function toTitleCase(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\b([a-z])/g, m => m.toUpperCase());
+    }
 
     function attachTileLayer(targetMap) {
       const primary = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -868,21 +887,36 @@
     let pickedLat = null;
     let pickedLng = null;
 
-    const KNOWN_LOCALITIES = [
-      'Barrackpore', 'Sodepur', 'Khardaha', 'Titagarh', 'Belghoria',
-      'Shyamnagar', 'Anandapuri', 'Nimta', 'Rahara', 'Ichapur',
-      'Panihati', 'Agarpara', 'Birati'
-    ];
-    let detectedGpsLocality = '';
+    function getAllLocalities() {
+      const set = new Set(Object.keys(LOCALITY_CENTERS).filter(k => k !== 'ALL'));
+      CHEMISTS.forEach(c => {
+        if (c.locality && c.locality.trim()) {
+          set.add(c.locality.trim());
+        }
+      });
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function refreshLocalityFilterOptions() {
+      const select = document.getElementById('localitySelect');
+      const currentVal = select.value;
+      const locs = getAllLocalities();
+      select.innerHTML = `<option value="ALL">All Locations (Center)</option>` +
+        locs.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('');
+      if (currentVal && (currentVal === 'ALL' || locs.includes(currentVal))) {
+        select.value = currentVal;
+      } else {
+        select.value = 'ALL';
+      }
+    }
 
     function nearestKnownLocality(lat, lng) {
       if (lat === null || lng === null || isNaN(lat) || isNaN(lng)) return 'Barrackpore';
       let best = 'Barrackpore';
       let bestDist = Infinity;
-      for (const loc of KNOWN_LOCALITIES) {
-        const c = LOCALITY_CENTERS[loc];
-        if (!c) continue;
-        const d = haversineKm(lat, lng, c.lat, c.lng);
+      for (const [loc, center] of Object.entries(LOCALITY_CENTERS)) {
+        if (loc === 'ALL') continue;
+        const d = haversineKm(lat, lng, center.lat, center.lng);
         if (d < bestDist) {
           bestDist = d;
           best = loc;
@@ -891,24 +925,111 @@
       return best;
     }
 
-    function inferLocalityFromData(rawLoc, shopAddr, geoAddr, lat, lng) {
-      const specific = `${shopAddr || ''} ${geoAddr || ''}`.toLowerCase();
-      for (const loc of KNOWN_LOCALITIES) {
-        if (specific.includes(loc.toLowerCase())) return loc;
-      }
-      if (rawLoc) {
-        for (const loc of KNOWN_LOCALITIES) {
-          if (rawLoc.toLowerCase().includes(loc.toLowerCase())) return loc;
+    function extractLocalityFromTextOrPin(addressText, pinText) {
+      const addrStr = String(addressText || '').trim();
+      const addrLower = addrStr.toLowerCase();
+      const pinClean = String(pinText || '').trim();
+
+      for (const [loc, aliases] of Object.entries(LOCALITY_ALIASES)) {
+        if (aliases.some(a => addrLower.includes(a))) {
+          return { locality: loc, source: 'Matched address area' };
         }
-        return rawLoc;
       }
+
+      if (pinClean && PIN_TO_LOCALITY[pinClean]) {
+        return { locality: PIN_TO_LOCALITY[pinClean], source: 'Matched PIN code' };
+      }
+
+      if (addrStr) {
+        const parts = addrStr.split(',').map(p => p.trim()).filter(Boolean);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const cleaned = parts[i]
+            .replace(/\b\d{6}\b/g, '')
+            .replace(/\b(road|rd|street|st|lane|ln|avenue|ave|para|nagar|block|sector|ward|more|bazar|market|station|ps|po|dist|district)\b/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const lower = cleaned.toLowerCase();
+          if (!lower || IGNORED_AREA_NAMES.has(lower) || /^\d+/.test(lower)) continue;
+          const words = cleaned.split(' ').filter(Boolean);
+          if (words.length >= 1 && words.length <= 3) {
+            return { locality: toTitleCase(cleaned), source: 'Extracted from address' };
+          }
+        }
+      }
+
+      return null;
+    }
+
+    function inferLocalityFromData(rawLoc, shopAddr, geoAddr, lat, lng, pin = '') {
+      if (rawLoc && rawLoc.trim()) {
+        for (const [loc, aliases] of Object.entries(LOCALITY_ALIASES)) {
+          if (loc.toLowerCase() === rawLoc.trim().toLowerCase() || aliases.includes(rawLoc.trim().toLowerCase())) {
+            return loc;
+          }
+        }
+        return toTitleCase(rawLoc);
+      }
+
+      const fromAddr = extractLocalityFromTextOrPin(`${shopAddr || ''} ${geoAddr || ''}`, pin);
+      if (fromAddr) return fromAddr.locality;
+
       return nearestKnownLocality(lat, lng);
     }
 
-    function setActiveLocationBadge(label) {
-      const pill = document.getElementById('activeLocationPill');
-      if (pill) {
-        pill.innerHTML = `<span class="hq-dot"></span> ${escapeHtml(label).toUpperCase()}`;
+    function pickLocalityFromGeocodeAddress(addrObj, fallbackText = '') {
+      const addr = addrObj || {};
+      const candidates = [
+        addr.suburb,
+        addr.neighbourhood,
+        addr.quarter,
+        addr.residential,
+        addr.city_district,
+        addr.town,
+        addr.village,
+        addr.municipality
+      ].filter(Boolean);
+
+      for (const raw of candidates) {
+        const lower = String(raw).toLowerCase().trim();
+        if (!lower || IGNORED_AREA_NAMES.has(lower)) continue;
+        for (const [loc, aliases] of Object.entries(LOCALITY_ALIASES)) {
+          if (loc.toLowerCase() === lower || aliases.some(a => lower.includes(a))) {
+            return loc;
+          }
+        }
+        return toTitleCase(raw);
+      }
+
+      const textMatch = extractLocalityFromTextOrPin(fallbackText, addr.postcode || '');
+      return textMatch ? textMatch.locality : '';
+    }
+
+    async function geocodeAddressDetails(addressText, pinText) {
+      const cleanAddr = String(addressText || '').trim();
+      const cleanPin = String(pinText || '').trim();
+      if (!cleanAddr && !cleanPin) return null;
+
+      const query = [cleanAddr, cleanPin, 'West Bengal', 'India'].filter(Boolean).join(', ');
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&q=${encodeURIComponent(query)}`,
+          { headers: { 'Accept': 'application/json' } }
+        );
+        if (!res.ok) return null;
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) return null;
+        const top = list[0];
+        const lat = parseFloat(top.lat);
+        const lng = parseFloat(top.lon);
+        const locality = pickLocalityFromGeocodeAddress(top.address, `${cleanAddr}, ${top.display_name || ''}`);
+        return {
+          lat: isNaN(lat) ? null : lat,
+          lng: isNaN(lng) ? null : lng,
+          locality,
+          postcode: top.address?.postcode || ''
+        };
+      } catch (_) {
+        return null;
       }
     }
 
@@ -916,17 +1037,77 @@
       const fallback = nearestKnownLocality(lat, lng);
       try {
         const res = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=15`,
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=16`,
           { headers: { 'Accept': 'application/json' } }
         );
         if (!res.ok) return fallback;
         const data = await res.json();
-        const addr = data.address || {};
-        const rawArea = addr.suburb || addr.neighbourhood || addr.town || addr.city_district || addr.village || addr.city || '';
-        const matched = KNOWN_LOCALITIES.find(l => rawArea.toLowerCase().includes(l.toLowerCase()));
-        return matched || rawArea || fallback;
+        const picked = pickLocalityFromGeocodeAddress(data.address, data.display_name || '');
+        return picked || fallback;
       } catch (_) {
         return fallback;
+      }
+    }
+
+    async function detectLocalityFromForm(forceGeocode = false) {
+      const addrInput = document.getElementById('newShopAddr');
+      const pinInput = document.getElementById('newPin');
+      const locInput = document.getElementById('newLocality');
+      const sourceEl = document.getElementById('detectedLocalitySource');
+
+      const addrVal = addrInput.value.trim();
+      const pinVal = pinInput.value.trim();
+
+      const localGuess = extractLocalityFromTextOrPin(addrVal, pinVal);
+      if (localGuess && !manualLocalityOverride) {
+        locInput.value = localGuess.locality;
+        sourceEl.textContent = localGuess.source;
+      }
+
+      if (!addrVal && !pinVal) {
+        if (!manualLocalityOverride) {
+          locInput.value = '';
+          sourceEl.textContent = 'Type address to detect';
+        }
+        return;
+      }
+
+      if (forceGeocode || !localGuess || addrVal.length >= 6) {
+        sourceEl.textContent = 'Detecting from address...';
+        const geo = await geocodeAddressDetails(addrVal, pinVal);
+        if (geo) {
+          if (geo.lat !== null && geo.lng !== null) {
+            setPickedLocation(geo.lat, geo.lng, true, false);
+          }
+          if (geo.postcode && !pinVal) {
+            pinInput.value = geo.postcode;
+          }
+          if (geo.locality && !manualLocalityOverride) {
+            locInput.value = geo.locality;
+            sourceEl.textContent = 'Detected from address';
+            return;
+          }
+        }
+      }
+
+      if (!manualLocalityOverride) {
+        if (localGuess) {
+          locInput.value = localGuess.locality;
+          sourceEl.textContent = localGuess.source;
+        } else if (pickedLat !== null && pickedLng !== null) {
+          const rev = await reverseGeocodeLocality(pickedLat, pickedLng);
+          locInput.value = rev;
+          sourceEl.textContent = 'Detected from map pin';
+        } else {
+          sourceEl.textContent = 'Type locality or adjust pin';
+        }
+      }
+    }
+
+    function setActiveLocationBadge(label) {
+      const pill = document.getElementById('activeLocationPill');
+      if (pill) {
+        pill.innerHTML = `<span class="hq-dot"></span> ${escapeHtml(label).toUpperCase()}`;
       }
     }
 
@@ -994,7 +1175,7 @@
         }
         let geoAddr = String(r['Geo Address'] || '').trim();
         if (geoAddr === rawLL || geoAddr.includes('???')) geoAddr = '';
-        const locality = inferLocalityFromData(rawLoc, shopAddr, geoAddr, lat, lng);
+        const locality = inferLocalityFromData(rawLoc, shopAddr, geoAddr, lat, lng, pin);
         const displayAddress = shopAddr || geoAddr || `${locality}, West Bengal`;
         return {
           id: `BRX-${String(idx + 1).padStart(3, '0')}`,
@@ -1022,6 +1203,7 @@
         const parsed = parseRowsToChemists(rows);
         if (parsed.length > 0) {
           CHEMISTS = parsed;
+          refreshLocalityFilterOptions();
           document.getElementById('statusText').textContent = `Synced ${parsed.length} chemists from Google Sheet`;
           renderApp();
         }
@@ -1176,33 +1358,38 @@
       renderApp();
     }
 
-    function setPickedLocation(lat, lng, zoomTo = true) {
+    async function setPickedLocation(lat, lng, zoomTo = true, updateLocalityFromPin = true) {
       pickedLat = Number(lat.toFixed(6));
       pickedLng = Number(lng.toFixed(6));
       document.getElementById('pickedCoordLabel').textContent = `Lat: ${pickedLat}, Lng: ${pickedLng}`;
       if (!pickerMap) {
         pickerMap = L.map('pickerMap', { zoomControl: true, attributionControl: false }).setView([pickedLat, pickedLng], 15);
         attachTileLayer(pickerMap);
-        pickerMap.on('click', ev => setPickedLocation(ev.latlng.lat, ev.latlng.lng, false));
+        pickerMap.on('click', ev => setPickedLocation(ev.latlng.lat, ev.latlng.lng, false, true));
       }
       if (!pickerMarker) {
         pickerMarker = L.marker([pickedLat, pickedLng], { draggable: true }).addTo(pickerMap);
         pickerMarker.on('dragend', () => {
           const pt = pickerMarker.getLatLng();
-          setPickedLocation(pt.lat, pt.lng, false);
+          setPickedLocation(pt.lat, pt.lng, false, true);
         });
       } else {
         pickerMarker.setLatLng([pickedLat, pickedLng]);
-      }
-      const autoLoc = nearestKnownLocality(pickedLat, pickedLng);
-      const hqSel = document.getElementById('newHq');
-      if (hqSel && Array.from(hqSel.options).some(o => o.value === autoLoc)) {
-        hqSel.value = autoLoc;
       }
       if (zoomTo) {
         pickerMap.setView([pickedLat, pickedLng], 15);
       }
       setTimeout(() => pickerMap.invalidateSize(), 60);
+
+      if (updateLocalityFromPin && !manualLocalityOverride) {
+        const locInput = document.getElementById('newLocality');
+        const sourceEl = document.getElementById('detectedLocalitySource');
+        const revLoc = await reverseGeocodeLocality(pickedLat, pickedLng);
+        if (!manualLocalityOverride && revLoc) {
+          locInput.value = revLoc;
+          sourceEl.textContent = 'Detected from map pin';
+        }
+      }
     }
 
     function openAddModal() {
@@ -1220,26 +1407,55 @@
         localStorage.setItem(STAFF_UNLOCK_KEY, '1');
       }
       document.getElementById('addChemistForm').reset();
+      document.getElementById('newLocality').value = '';
+      document.getElementById('detectedLocalitySource').textContent = 'Type address to detect';
+      manualLocalityOverride = false;
+
       const selLoc = document.getElementById('localitySelect').value;
-      const defaultHq = LOCALITY_CENTERS[selLoc] && selLoc !== 'ALL' ? selLoc : 'Barrackpore';
-      document.getElementById('newHq').value = defaultHq;
+      const startLat = isLiveGps ? userLat : (LOCALITY_CENTERS[selLoc]?.lat || userLat);
+      const startLng = isLiveGps ? userLng : (LOCALITY_CENTERS[selLoc]?.lng || userLng);
       document.getElementById('addModalBackdrop').classList.add('open');
-      const startLat = isLiveGps ? userLat : (LOCALITY_CENTERS[defaultHq]?.lat || userLat);
-      const startLng = isLiveGps ? userLng : (LOCALITY_CENTERS[defaultHq]?.lng || userLng);
-      setPickedLocation(startLat, startLng, true);
-      if (navigator.geolocation) {
-        document.getElementById('pickedCoordLabel').textContent = 'Detecting shop GPS...';
-        navigator.geolocation.getCurrentPosition(
-          pos => setPickedLocation(pos.coords.latitude, pos.coords.longitude, true),
-          () => setPickedLocation(startLat, startLng, true),
-          { enableHighAccuracy: true, timeout: 7000 }
-        );
-      }
+      setPickedLocation(startLat, startLng, true, false);
     }
 
     function closeAddModal() {
+      if (addressDetectTimer) clearTimeout(addressDetectTimer);
       document.getElementById('addModalBackdrop').classList.remove('open');
     }
+
+    document.getElementById('newShopAddr').addEventListener('input', () => {
+      if (addressDetectTimer) clearTimeout(addressDetectTimer);
+      const addrVal = document.getElementById('newShopAddr').value.trim();
+      const pinVal = document.getElementById('newPin').value.trim();
+      const quick = extractLocalityFromTextOrPin(addrVal, pinVal);
+      if (quick && !manualLocalityOverride) {
+        document.getElementById('newLocality').value = quick.locality;
+        document.getElementById('detectedLocalitySource').textContent = quick.source;
+      }
+      addressDetectTimer = setTimeout(() => {
+        detectLocalityFromForm(false);
+      }, 650);
+    });
+
+    document.getElementById('newShopAddr').addEventListener('blur', () => {
+      detectLocalityFromForm(true);
+    });
+
+    document.getElementById('newPin').addEventListener('input', () => {
+      detectLocalityFromForm(false);
+    });
+
+    document.getElementById('newLocality').addEventListener('input', () => {
+      manualLocalityOverride = document.getElementById('newLocality').value.trim().length > 0;
+      document.getElementById('detectedLocalitySource').textContent = manualLocalityOverride
+        ? 'Manual entry'
+        : 'Type address to detect';
+    });
+
+    document.getElementById('btnDetectNow').addEventListener('click', () => {
+      manualLocalityOverride = false;
+      detectLocalityFromForm(true);
+    });
 
     document.getElementById('btnOpenAddModal').addEventListener('click', openAddModal);
     document.getElementById('closeAddModal').addEventListener('click', closeAddModal);
@@ -1248,7 +1464,7 @@
       if (!navigator.geolocation) return;
       document.getElementById('pickedCoordLabel').textContent = 'Fetching GPS...';
       navigator.geolocation.getCurrentPosition(
-        pos => setPickedLocation(pos.coords.latitude, pos.coords.longitude, true),
+        pos => setPickedLocation(pos.coords.latitude, pos.coords.longitude, true, true),
         () => alert('Could not read GPS. Tap on the map to place the pin manually.'),
         { enableHighAccuracy: true, timeout: 8000 }
       );
@@ -1256,14 +1472,36 @@
 
     document.getElementById('addChemistForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const hq = document.getElementById('newHq').value.trim();
       const name = document.getElementById('newName').value.trim();
       const mobile = document.getElementById('newMobile').value.trim();
       const shopAddress = document.getElementById('newShopAddr').value.trim();
       const pin = document.getElementById('newPin').value.trim();
-      if (!name) return;
+      if (!name || !shopAddress) return;
+
+      const saveBtn = document.getElementById('btnSaveChemist');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      let resolvedLocality = toTitleCase(document.getElementById('newLocality').value.trim());
+      if (!resolvedLocality) {
+        const quick = extractLocalityFromTextOrPin(shopAddress, pin);
+        if (quick) {
+          resolvedLocality = quick.locality;
+        } else {
+          const geo = await geocodeAddressDetails(shopAddress, pin);
+          if (geo && geo.lat !== null && geo.lng !== null && (pickedLat === null || pickedLng === null)) {
+            pickedLat = Number(geo.lat.toFixed(6));
+            pickedLng = Number(geo.lng.toFixed(6));
+          }
+          resolvedLocality = geo?.locality ||
+            (pickedLat !== null && pickedLng !== null
+              ? await reverseGeocodeLocality(pickedLat, pickedLng)
+              : 'Kolkata');
+        }
+      }
+
       const latLongStr = (pickedLat !== null && pickedLng !== null) ? `${pickedLat}, ${pickedLng}` : '';
-      const resolvedLocality = hq || nearestKnownLocality(pickedLat, pickedLng);
+
       const newEntry = {
         id: `BRX-${String(CHEMISTS.length + 1).padStart(3, '0')}`,
         name,
@@ -1276,11 +1514,11 @@
         lat: pickedLat,
         lng: pickedLng
       };
-      const saveBtn = document.getElementById('btnSaveChemist');
-      saveBtn.disabled = true;
-      saveBtn.textContent = 'Saving...';
+
       CHEMISTS.unshift(newEntry);
+      refreshLocalityFilterOptions();
       renderApp();
+
       if (APPS_SCRIPT_URL) {
         try {
           await fetch(APPS_SCRIPT_URL, {
@@ -1298,13 +1536,14 @@
               'Geo Address': ''
             })
           });
-          document.getElementById('statusText').textContent = `Added "${name}" & sent to Google Sheet`;
+          document.getElementById('statusText').textContent = `Added "${name}" (${resolvedLocality}) & sent to Google Sheet`;
         } catch (_) {
-          document.getElementById('statusText').textContent = `Added "${name}" locally (check Apps Script URL)`;
+          document.getElementById('statusText').textContent = `Added "${name}" (${resolvedLocality}) locally`;
         }
       } else {
-        document.getElementById('statusText').textContent = `Added "${name}" (connect APPS_SCRIPT_URL to save to Sheet)`;
+        document.getElementById('statusText').textContent = `Added "${name}" (${resolvedLocality})`;
       }
+
       saveBtn.disabled = false;
       saveBtn.textContent = 'Save to Directory';
       closeAddModal();
@@ -1341,16 +1580,14 @@
           selectedChemistId = null;
           banner.classList.remove('error');
           const approxLoc = nearestKnownLocality(userLat, userLng);
-          detectedGpsLocality = approxLoc;
           setActiveLocationBadge(approxLoc);
           statusText.textContent = `Live GPS • ${approxLoc} (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
           renderApp();
           const exactLoc = await reverseGeocodeLocality(userLat, userLng);
-          detectedGpsLocality = exactLoc;
           setActiveLocationBadge(exactLoc);
           statusText.textContent = `Live GPS • ${exactLoc} (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
         },
-        err => {
+        () => {
           banner.classList.add('error');
           statusText.textContent = 'Location permission denied or unavailable. Using locality selector.';
         },
@@ -1358,22 +1595,45 @@
       );
     });
 
-    document.getElementById('localitySelect').addEventListener('change', e => {
+    document.getElementById('localitySelect').addEventListener('change', async e => {
       const val = e.target.value;
-      const center = LOCALITY_CENTERS[val] || LOCALITY_CENTERS.ALL;
       isLiveGps = false;
       if (watchId !== null) {
         navigator.geolocation.clearWatch(watchId);
         watchId = null;
       }
-      userLat = center.lat;
-      userLng = center.lng;
       selectedChemistId = null;
-      detectedGpsLocality = val === 'ALL' ? '' : val;
-      setActiveLocationBadge(val === 'ALL' ? 'ALL AREAS' : val);
       const banner = document.getElementById('statusBanner');
       banner.classList.remove('error');
-      document.getElementById('statusText').textContent = `Reference point: ${center.label}`;
+
+      if (val === 'ALL') {
+        userLat = LOCALITY_CENTERS.ALL.lat;
+        userLng = LOCALITY_CENTERS.ALL.lng;
+        setActiveLocationBadge('ALL AREAS');
+        document.getElementById('statusText').textContent = `Reference point: ${LOCALITY_CENTERS.ALL.label}`;
+        renderApp();
+        return;
+      }
+
+      if (LOCALITY_CENTERS[val]) {
+        userLat = LOCALITY_CENTERS[val].lat;
+        userLng = LOCALITY_CENTERS[val].lng;
+      } else {
+        const matchingShop = CHEMISTS.find(c => c.locality === val && c.lat !== null && c.lng !== null);
+        if (matchingShop) {
+          userLat = matchingShop.lat;
+          userLng = matchingShop.lng;
+        } else {
+          const geo = await geocodeAddressDetails(`${val}, Kolkata`, '');
+          if (geo && geo.lat !== null && geo.lng !== null) {
+            userLat = geo.lat;
+            userLng = geo.lng;
+          }
+        }
+      }
+
+      setActiveLocationBadge(val);
+      document.getElementById('statusText').textContent = `Reference point: ${val}`;
       renderApp();
     });
 
@@ -1407,6 +1667,7 @@
           if (parsed.length > 0) {
             CHEMISTS = parsed;
             selectedChemistId = null;
+            refreshLocalityFilterOptions();
             document.getElementById('statusText').textContent = `Loaded ${parsed.length} rows from ${file.name}`;
             renderApp();
           }
@@ -1417,6 +1678,7 @@
       reader.readAsArrayBuffer(file);
     });
 
+    refreshLocalityFilterOptions();
     renderApp();
     syncFromGoogleSheet();
   </script>
