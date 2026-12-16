@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brexpil • Pharmacy Finder — Barrackpore</title>
+  <title>Brexpil • Pharmacy Finder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,27 +12,19 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg-deep: #091d1c;
-      --bg-teal: #0e2e2c;
-      --bg-card-dark: rgba(16, 48, 45, 0.72);
-      --border-dark: rgba(60, 224, 160, 0.22);
-      --accent-mint: #3ce0a0;
+      --bg-page: #edf5f1;
+      --surface: #ffffff;
+      --surface-soft: #f5faf8;
+      --border: #d8e9e2;
       --accent-emerald: #0f7657;
       --accent-emerald-dark: #0a563f;
-      --text-light: #f2fbf8;
-      --text-muted-dark: #9bc3b7;
-
-      --phone-bg: #f4faf7;
-      --phone-surface: #ffffff;
-      --phone-border: #dcece5;
-      --phone-text: #102a25;
-      --phone-subtext: #56736b;
+      --accent-mint-soft: #dff7ec;
+      --text-primary: #102a25;
+      --text-secondary: #526e66;
       --badge-green-bg: #dff7ec;
       --badge-green-text: #0c6b4d;
       --badge-amber-bg: #fef3c7;
       --badge-amber-text: #92400e;
-      --badge-red-bg: #fee2e2;
-      --badge-red-text: #b91c1c;
     }
 
     * {
@@ -43,279 +35,72 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 20% 20%, #133c39 0%, #091d1c 55%, #061312 100%);
-      color: var(--text-light);
+      background: var(--bg-page);
+      color: var(--text-primary);
       min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    .radar-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-    .radar-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(60, 224, 160, 0.08);
-      top: 50%;
-      left: 24%;
-      transform: translate(-50%, -50%);
-    }
-    .radar-ring.r1 { width: 360px; height: 360px; }
-    .radar-ring.r2 { width: 640px; height: 640px; }
-    .radar-ring.r3 { width: 960px; height: 960px; }
-    .radar-ring.r4 { width: 1320px; height: 1320px; }
-
-    .layout-wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 1320px;
-      margin: 0 auto;
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 36px;
-      padding: 32px 36px;
-      align-items: center;
-    }
-
-    .showcase-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 28px;
-      padding-right: 12px;
-    }
-
-    .brand-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand-logo-wrap {
-      background: #ffffff;
-      padding: 6px 12px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-    }
-
-    .brand-logo-wrap img {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-pill {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-mint);
-      background: rgba(60, 224, 160, 0.12);
-      border: 1px solid rgba(60, 224, 160, 0.28);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .step-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--accent-mint);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .hero-title {
-      font-size: clamp(2rem, 3.4vw, 3.15rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .hero-title span {
-      color: var(--accent-mint);
-    }
-
-    .hero-desc {
-      font-size: 15.5px;
-      line-height: 1.65;
-      color: var(--text-muted-dark);
-      max-width: 540px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 540px;
-    }
-
-    .stat-box {
-      background: var(--bg-card-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 14px 16px;
-      backdrop-filter: blur(8px);
-    }
-
-    .stat-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .stat-value.mint {
-      color: var(--accent-mint);
-    }
-
-    .stat-label {
-      font-size: 11.5px;
-      color: var(--text-muted-dark);
-      margin-top: 4px;
-    }
-
-    .excel-tools {
-      background: var(--bg-card-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 14px 16px;
-      max-width: 540px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .excel-tools-text {
-      font-size: 12.5px;
-      color: var(--text-muted-dark);
-      line-height: 1.45;
-    }
-
-    .excel-tools-text strong {
-      color: #ffffff;
-      display: block;
-      font-size: 13px;
-      margin-bottom: 2px;
-    }
-
-    .upload-btn {
-      background: rgba(60, 224, 160, 0.14);
-      border: 1px solid rgba(60, 224, 160, 0.45);
-      color: var(--accent-mint);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .upload-btn:hover {
-      background: rgba(60, 224, 160, 0.24);
-    }
-
-    .step-bars {
-      display: flex;
-      gap: 8px;
-      max-width: 540px;
-      margin-top: 4px;
-    }
-
-    .step-bar {
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      cursor: pointer;
-      transition: background 0.25s ease;
-    }
-
-    .step-bar.active {
-      background: var(--accent-mint);
-      box-shadow: 0 0 10px rgba(60, 224, 160, 0.5);
-    }
-
-    .footnote {
-      font-size: 11.5px;
-      color: rgba(155, 195, 183, 0.72);
-      max-width: 540px;
-      line-height: 1.5;
-    }
-
-    .phone-stage {
       display: flex;
       justify-content: center;
-      align-items: center;
     }
 
-    .phone-frame {
+    /* Full-height mobile app shell on phone, centered clean mobile viewport on desktop */
+    .app-shell {
       width: 100%;
-      max-width: 416px;
-      height: 800px;
-      max-height: 90vh;
-      background: var(--phone-bg);
-      color: var(--phone-text);
-      border-radius: 38px;
-      border: 8px solid #133633;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(60, 224, 160, 0.22);
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--surface-soft);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
       position: relative;
+      box-shadow: 0 0 40px rgba(16, 42, 37, 0.08);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
     }
 
-    .phone-topbar {
-      background: #ffffff;
+    /* Top App Bar */
+    .app-topbar {
+      background: var(--surface);
       padding: 12px 16px;
-      border-bottom: 1px solid var(--phone-border);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 600;
     }
 
-    .phone-brand {
+    .brand-logo {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .phone-brand img {
-      height: 26px;
+    .brand-logo img {
+      height: 28px;
       width: auto;
       object-fit: contain;
+      display: block;
     }
 
-    .hq-badge {
-      font-size: 10.5px;
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hq-pill {
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       background: var(--badge-green-bg);
       color: var(--badge-green-text);
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .hq-dot {
@@ -325,29 +110,38 @@
       background: #10b981;
     }
 
-    .phone-body {
+    .icon-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* Main Scrollable Content */
+    .app-body {
       flex: 1;
-      overflow-y: auto;
-      padding: 12px 14px 18px;
+      padding: 12px 14px 24px;
       display: flex;
       flex-direction: column;
       gap: 11px;
     }
 
-    .phone-body::-webkit-scrollbar {
-      width: 5px;
-    }
-    .phone-body::-webkit-scrollbar-thumb {
-      background: #c5ddd3;
-      border-radius: 999px;
-    }
-
+    /* Location & Search Card */
     .control-card {
-      background: var(--phone-surface);
-      border: 1px solid var(--phone-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 11px 12px;
-      box-shadow: 0 2px 8px rgba(16, 42, 37, 0.04);
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(16, 42, 37, 0.03);
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -355,7 +149,7 @@
 
     .loc-row {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
     }
 
@@ -364,13 +158,13 @@
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       white-space: nowrap;
       transition: background 0.15s ease;
     }
@@ -382,21 +176,21 @@
     .locality-select {
       flex: 1;
       min-width: 0;
-      padding: 8px 9px;
+      padding: 9px 10px;
       border-radius: 10px;
-      border: 1px solid var(--phone-border);
-      background: #f8fcfa;
-      color: var(--phone-text);
-      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      font-size: 12.5px;
       font-weight: 500;
       outline: none;
     }
 
     .status-banner {
-      font-size: 11px;
-      color: var(--phone-subtext);
+      font-size: 11.5px;
+      color: var(--text-secondary);
       background: #eef8f3;
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -418,14 +212,14 @@
 
     .search-input {
       flex: 1;
-      min-width: 120px;
-      padding: 7px 10px;
+      min-width: 130px;
+      padding: 8px 10px;
       border-radius: 9px;
-      border: 1px solid var(--phone-border);
-      font-size: 12px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
       outline: none;
-      background: #ffffff;
-      color: var(--phone-text);
+      background: var(--surface);
+      color: var(--text-primary);
     }
 
     .search-input:focus {
@@ -440,11 +234,11 @@
     .r-pill {
       font-size: 11px;
       font-weight: 600;
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 8px;
-      border: 1px solid var(--phone-border);
-      background: #ffffff;
-      color: var(--phone-subtext);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
       cursor: pointer;
     }
 
@@ -459,7 +253,7 @@
       align-items: center;
       justify-content: space-between;
       font-size: 11.5px;
-      color: var(--phone-subtext);
+      color: var(--text-secondary);
       padding-top: 2px;
     }
 
@@ -470,7 +264,7 @@
       cursor: pointer;
       user-select: none;
       font-weight: 600;
-      color: var(--phone-text);
+      color: var(--text-primary);
     }
 
     .toggle-chip input {
@@ -479,14 +273,14 @@
       height: 14px;
     }
 
+    /* Map Container */
     .map-card {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--phone-border);
-      height: 215px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 10px rgba(16, 42, 37, 0.06);
+      border: 1px solid var(--border);
+      height: 235px;
+      box-shadow: 0 2px 10px rgba(16, 42, 37, 0.05);
     }
 
     #map {
@@ -500,13 +294,13 @@
       bottom: 8px;
       left: 8px;
       z-index: 500;
-      background: rgba(255, 255, 255, 0.94);
-      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 4px 9px;
       border-radius: 8px;
       font-size: 10.5px;
       font-weight: 600;
-      color: var(--phone-text);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -517,7 +311,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      margin-right: 3px;
+      margin-right: 4px;
     }
 
     .numbered-pin {
@@ -532,7 +326,7 @@
       justify-content: center;
       font-size: 11px;
       font-weight: 800;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
     }
 
     .numbered-pin.selected {
@@ -550,20 +344,21 @@
       box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.25);
     }
 
+    /* List Header & Chemist Cards */
     .list-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--phone-text);
-      padding: 0 2px;
+      color: var(--text-primary);
+      padding: 2px 2px 0;
     }
 
     .list-header span.sub {
       font-weight: 500;
-      color: var(--phone-subtext);
-      font-size: 11px;
+      color: var(--text-secondary);
+      font-size: 11.5px;
     }
 
     .chemist-list {
@@ -573,17 +368,17 @@
     }
 
     .chemist-card {
-      background: #ffffff;
-      border: 1px solid var(--phone-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 12px;
       transition: all 0.16s ease;
       cursor: pointer;
     }
 
     .chemist-card:hover, .chemist-card.active {
       border-color: var(--accent-emerald);
-      box-shadow: 0 4px 14px rgba(15, 118, 87, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 118, 87, 0.1);
     }
 
     .card-top {
@@ -596,7 +391,7 @@
     .rank-and-name {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
     }
 
     .rank-badge {
@@ -604,8 +399,8 @@
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      min-width: 22px;
-      height: 22px;
+      min-width: 23px;
+      height: 23px;
       border-radius: 7px;
       display: inline-flex;
       align-items: center;
@@ -619,15 +414,15 @@
     }
 
     .chemist-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--phone-text);
+      color: var(--text-primary);
       line-height: 1.25;
     }
 
     .chemist-meta {
-      font-size: 11px;
-      color: var(--phone-subtext);
+      font-size: 11.5px;
+      color: var(--text-secondary);
       margin-top: 2px;
     }
 
@@ -636,7 +431,7 @@
       font-weight: 700;
       background: var(--badge-green-bg);
       color: var(--badge-green-text);
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -648,9 +443,9 @@
     }
 
     .chemist-addr {
-      font-size: 11.5px;
+      font-size: 12px;
       color: #415c55;
-      margin-top: 7px;
+      margin-top: 8px;
       line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -659,7 +454,7 @@
     }
 
     .card-actions {
-      margin-top: 9px;
+      margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed #e2efe9;
       display: flex;
@@ -675,16 +470,16 @@
     }
 
     .btn-mini {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      border: 1px solid var(--phone-border);
-      color: var(--phone-text);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
       background: #f7fbf9;
       cursor: pointer;
     }
@@ -699,21 +494,25 @@
       background: var(--accent-emerald-dark);
     }
 
+    /* Bottom Sheet */
     .detail-sheet {
-      position: absolute;
-      inset: auto 0 0 0;
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      width: 100%;
+      max-width: 480px;
       background: #ffffff;
       border-top: 2px solid var(--accent-emerald);
       border-radius: 22px 22px 0 0;
-      padding: 16px 16px 20px;
-      box-shadow: 0 -12px 35px rgba(9, 29, 28, 0.24);
+      padding: 16px 16px 22px;
+      box-shadow: 0 -12px 35px rgba(9, 29, 28, 0.22);
       z-index: 900;
-      transform: translateY(105%);
+      transform: translate(-50%, 105%);
       transition: transform 0.24s ease;
     }
 
     .detail-sheet.open {
-      transform: translateY(0);
+      transform: translate(-50%, 0);
     }
 
     .sheet-header {
@@ -731,7 +530,7 @@
       height: 28px;
       border-radius: 50%;
       font-weight: 700;
-      color: var(--phone-text);
+      color: var(--text-primary);
       cursor: pointer;
     }
 
@@ -740,11 +539,11 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin: 10px 0 12px;
-      font-size: 11.5px;
+      font-size: 12px;
     }
 
     .sheet-cell {
-      background: #f4faf7;
+      background: var(--surface-soft);
       padding: 8px 10px;
       border-radius: 10px;
     }
@@ -754,7 +553,7 @@
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--phone-subtext);
+      color: var(--text-secondary);
       margin-bottom: 2px;
     }
 
@@ -783,209 +582,142 @@
       color: var(--accent-emerald-dark);
     }
 
-    .phone-footer {
-      background: #ffffff;
-      border-top: 1px solid var(--phone-border);
-      padding: 7px 14px;
-      font-size: 10px;
-      color: var(--phone-subtext);
+    /* Footer */
+    .app-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-shrink: 0;
     }
 
-    @media (max-width: 960px) {
-      .layout-wrapper {
-        grid-template-columns: 1fr;
-        padding: 20px 16px 36px;
-        gap: 24px;
+    @media (max-width: 500px) {
+      .app-shell {
+        max-width: 100%;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
       }
-      .showcase-panel {
-        padding-right: 0;
-      }
-      .phone-frame {
-        height: 760px;
-        max-height: none;
+      .detail-sheet {
+        max-width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <div class="radar-bg" aria-hidden="true">
-    <div class="radar-ring r1"></div>
-    <div class="radar-ring r2"></div>
-    <div class="radar-ring r3"></div>
-    <div class="radar-ring r4"></div>
-  </div>
-
-  <main class="layout-wrapper">
-    <section class="showcase-panel">
-      <div>
-        <div class="brand-header">
-          <div class="brand-logo-wrap">
-            <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brexpil Logo" />
-          </div>
-          <span class="brand-pill">Pharmacy Finder • Barrackpore</span>
-        </div>
-
-        <div style="margin-top: 28px;">
-          <div class="step-kicker" id="stepKicker">01 / 04 • LIVE LOCATION &amp; TERRITORY</div>
-          <h1 class="hero-title" id="heroTitle">
-            Locate nearby <span>Brexpil</span> partner chemists in seconds
-          </h1>
-          <p class="hero-desc" id="heroDesc">
-            Track your live GPS position or pick a Barrackpore locality to see mapped partner pharmacies ranked by distance, view contact numbers, and launch turn-by-turn Google Maps directions.
-          </p>
-        </div>
+  <div class="app-shell">
+    <header class="app-topbar">
+      <div class="brand-logo">
+        <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brexpil" />
       </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-value" id="statTotal">163</div>
-          <div class="stat-label">Total Chemists (HQ)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-value mint" id="statMapped">154</div>
-          <div class="stat-label">GPS-Mapped Pins</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-value" id="statVisible">154</div>
-          <div class="stat-label">Matching Nearby</div>
-        </div>
-      </div>
-
-      <div class="excel-tools">
-        <div class="excel-tools-text">
-          <strong>Update Directly From Excel (.xlsx / .csv)</strong>
-          Preloaded with <em>Brexpil Chemist Locator.xlsx</em> (163 Barrackpore rows). Upload a revised sheet anytime to preview updates live in your browser.
-        </div>
-        <label class="upload-btn">
-          Load Excel / CSV
+      <div class="topbar-right">
+        <span class="hq-pill"><span class="hq-dot"></span> BARRACKPORE HQ</span>
+        <label class="icon-btn" title="Upload updated Excel/CSV">
+          + Excel
           <input type="file" id="excelUpload" accept=".xlsx,.xls,.csv" hidden />
         </label>
       </div>
+    </header>
 
-      <div>
-        <div class="step-bars" id="stepBars">
-          <div class="step-bar active" data-step="0"></div>
-          <div class="step-bar" data-step="1"></div>
-          <div class="step-bar" data-step="2"></div>
-          <div class="step-bar" data-step="3"></div>
+    <main class="app-body">
+      <div class="control-card">
+        <div class="loc-row">
+          <button type="button" class="btn-gps" id="btnUseGps">
+            <span>&#9678;</span> Use My Location
+          </button>
+          <select class="locality-select" id="localitySelect" aria-label="Select Locality">
+            <option value="ALL">All Barrackpore (Center)</option>
+            <option value="Barrackpore">Barrackpore Town</option>
+            <option value="Sodepur">Sodepur</option>
+            <option value="Khardaha">Khardaha</option>
+            <option value="Titagarh">Titagarh</option>
+            <option value="Belghoria">Belghoria</option>
+            <option value="Shyamnagar">Shyamnagar</option>
+            <option value="Anandapuri">Anandapuri</option>
+            <option value="Nimta">Nimta</option>
+            <option value="Rahara">Rahara</option>
+            <option value="Ichapur">Ichapur</option>
+            <option value="Panihati">Panihati</option>
+            <option value="Agarpara">Agarpara</option>
+            <option value="Birati">Birati</option>
+          </select>
         </div>
-        <p class="footnote" style="margin-top: 12px;">
-          Directory dataset sourced from Brexpil Barrackpore HQ sheet (154 mapped coordinates + 9 entries awaiting GPS coordinates). Map tiles &copy; OpenStreetMap contributors. Call ahead to confirm counter availability.
-        </p>
+
+        <div class="status-banner" id="statusBanner">
+          <span id="statusText">Reference point: Barrackpore Center (tap GPS for live tracking)</span>
+        </div>
+
+        <div class="filter-row">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search chemist, road, PIN..." />
+          <div class="radius-pills" id="radiusPills">
+            <button type="button" class="r-pill" data-km="2">2 km</button>
+            <button type="button" class="r-pill" data-km="5">5 km</button>
+            <button type="button" class="r-pill" data-km="10">10 km</button>
+            <button type="button" class="r-pill active" data-km="999">All</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-chip">
+            <input type="checkbox" id="chkPhoneOnly" />
+            With phone number only
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="chkIncludeUnmapped" />
+            Show unmapped (9)
+          </label>
+        </div>
       </div>
-    </section>
 
-    <section class="phone-stage">
-      <div class="phone-frame">
-        <header class="phone-topbar">
-          <div class="phone-brand">
-            <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brexpil" />
-          </div>
-          <span class="hq-badge"><span class="hq-dot"></span> BARRACKPORE HQ</span>
-        </header>
-
-        <div class="phone-body">
-          <div class="control-card">
-            <div class="loc-row">
-              <button type="button" class="btn-gps" id="btnUseGps">
-                <span>&#9678;</span> Use My Location
-              </button>
-              <select class="locality-select" id="localitySelect" aria-label="Select Locality">
-                <option value="ALL">All Barrackpore (Center)</option>
-                <option value="Barrackpore">Barrackpore Town</option>
-                <option value="Sodepur">Sodepur</option>
-                <option value="Khardaha">Khardaha</option>
-                <option value="Titagarh">Titagarh</option>
-                <option value="Belghoria">Belghoria</option>
-                <option value="Shyamnagar">Shyamnagar</option>
-                <option value="Anandapuri">Anandapuri</option>
-                <option value="Nimta">Nimta</option>
-                <option value="Rahara">Rahara</option>
-                <option value="Ichapur">Ichapur</option>
-                <option value="Panihati">Panihati</option>
-                <option value="Agarpara">Agarpara</option>
-                <option value="Birati">Birati</option>
-              </select>
-            </div>
-
-            <div class="status-banner" id="statusBanner">
-              <span id="statusText">Reference point: Barrackpore Center (tap GPS for live tracking)</span>
-            </div>
-
-            <div class="filter-row">
-              <input type="text" class="search-input" id="searchInput" placeholder="Search chemist, road, PIN..." />
-              <div class="radius-pills" id="radiusPills">
-                <button type="button" class="r-pill" data-km="2">2 km</button>
-                <button type="button" class="r-pill" data-km="5">5 km</button>
-                <button type="button" class="r-pill" data-km="10">10 km</button>
-                <button type="button" class="r-pill active" data-km="999">All</button>
-              </div>
-            </div>
-
-            <div class="toggle-row">
-              <label class="toggle-chip">
-                <input type="checkbox" id="chkPhoneOnly" />
-                With phone number only
-              </label>
-              <label class="toggle-chip">
-                <input type="checkbox" id="chkIncludeUnmapped" />
-                Show unmapped (9)
-              </label>
-            </div>
-          </div>
-
-          <div class="map-card">
-            <div id="map"></div>
-            <div class="map-legend">
-              <span><i class="legend-dot" style="background:#2563eb;"></i>You</span>
-              <span><i class="legend-dot" style="background:#0f7657;"></i>Chemist Pin</span>
-            </div>
-          </div>
-
-          <div class="list-header">
-            <span id="listTitle">Nearby Chemists (Ranked by Distance)</span>
-            <span class="sub" id="listCount">154 shown</span>
-          </div>
-
-          <div class="chemist-list" id="chemistList"></div>
+      <div class="map-card">
+        <div id="map"></div>
+        <div class="map-legend">
+          <span><i class="legend-dot" style="background:#2563eb;"></i>You</span>
+          <span><i class="legend-dot" style="background:#0f7657;"></i>Chemist Pin</span>
         </div>
-
-        <div class="detail-sheet" id="detailSheet">
-          <div class="sheet-header">
-            <div>
-              <div style="font-size:10.5px;font-weight:700;color:#0f7657;text-transform:uppercase;letter-spacing:0.06em;" id="sheetId">BRX-001 • BARRACKPORE</div>
-              <div style="font-size:15px;font-weight:800;color:#102a25;margin-top:2px;" id="sheetName">Chemist Name</div>
-            </div>
-            <button type="button" class="close-sheet" id="closeSheet" aria-label="Close">&times;</button>
-          </div>
-          <div style="font-size:12px;color:#415c55;line-height:1.45;" id="sheetAddr">Address details</div>
-          <div class="sheet-grid">
-            <div class="sheet-cell">
-              <span>Distance</span>
-              <strong id="sheetDist">—</strong>
-            </div>
-            <div class="sheet-cell">
-              <span>Contact / PIN</span>
-              <strong id="sheetPhone">—</strong>
-            </div>
-          </div>
-          <div class="sheet-cta" id="sheetCta"></div>
-        </div>
-
-        <footer class="phone-footer">
-          <span>Brexpil Chemist Directory</span>
-          <span>&copy; OpenStreetMap</span>
-        </footer>
       </div>
-    </section>
-  </main>
+
+      <div class="list-header">
+        <span id="listTitle">Nearby Chemists (Ranked by Distance)</span>
+        <span class="sub" id="listCount">154 shown</span>
+      </div>
+
+      <div class="chemist-list" id="chemistList"></div>
+    </main>
+
+    <div class="detail-sheet" id="detailSheet">
+      <div class="sheet-header">
+        <div>
+          <div style="font-size:10.5px;font-weight:700;color:#0f7657;text-transform:uppercase;letter-spacing:0.06em;" id="sheetId">BRX-001 • BARRACKPORE</div>
+          <div style="font-size:15.5px;font-weight:800;color:#102a25;margin-top:2px;" id="sheetName">Chemist Name</div>
+        </div>
+        <button type="button" class="close-sheet" id="closeSheet" aria-label="Close">&times;</button>
+      </div>
+      <div style="font-size:12px;color:#415c55;line-height:1.45;" id="sheetAddr">Address details</div>
+      <div class="sheet-grid">
+        <div class="sheet-cell">
+          <span>Distance</span>
+          <strong id="sheetDist">—</strong>
+        </div>
+        <div class="sheet-cell">
+          <span>Contact / PIN</span>
+          <strong id="sheetPhone">—</strong>
+        </div>
+      </div>
+      <div class="sheet-cta" id="sheetCta"></div>
+    </div>
+
+    <footer class="app-footer">
+      <span>Brexpil Chemist Directory • Call ahead to confirm stock</span>
+      <span>&copy; OpenStreetMap</span>
+    </footer>
+  </div>
 
   <script>
-    let CHEMISTS = [{"id":"BRX-001","hq":"Barrackpore","name":"Radha Gobindo Medical Hall","mobile":"9830942157","shopAddress":"Sodpur apanshila","geoAddress":"155,Sodepur,Barrackpore,Presidency Division,West Bengal,700110,India","displayAddress":"Sodpur apanshila (155,Sodepur,Barrackpore,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.7126503,"lng":88.3855112},{"id":"BRX-002","hq":"Barrackpore","name":"Royal Pharmacy","mobile":"8622862283","shopAddress":"SODPUR HB TOWN","geoAddress":"Sidharth Nest,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","displayAddress":"SODPUR HB TOWN (Sidharth Nest,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.6962053,"lng":88.3922313},{"id":"BRX-003","hq":"Barrackpore","name":"Friends Medical","mobile":"9007226335","shopAddress":"A.M Road , Nataghar, Kadamtala Bazar","geoAddress":"4,Natagarh,Panihati,Presidency Division,West Bengal,700113,India","displayAddress":"A.M Road , Nataghar, Kadamtala Bazar (4,Natagarh,Panihati,Presidency Division,West Bengal,700113,India)","pin":"700113","locality":"Panihati","lat":22.7051468,"lng":88.4008342},{"id":"BRX-004","hq":"Barrackpore","name":"Anandamayee Pharmacy","mobile":"","shopAddress":"","geoAddress":"68,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"68,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6630814,"lng":88.4051426},{"id":"BRX-005","hq":"Barrackpore","name":"AMAAN PHARMACY","mobile":"","shopAddress":"","geoAddress":"P9FW+HJ5,Rahara,Kolkata,Presidency Division,West Bengal,700118,India","displayAddress":"P9FW+HJ5,Rahara,Kolkata,Presidency Division,West Bengal,700118,India","pin":"","locality":"Rahara","lat":22.7239137,"lng":88.3964249},{"id":"BRX-006","hq":"Barrackpore","name":"Adhikary Medical Hall","mobile":"","shopAddress":"","geoAddress":"M9JW+GVH,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","displayAddress":"M9JW+GVH,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","pin":"","locality":"Agarpara","lat":22.6814131,"lng":88.3970852},{"id":"BRX-007","hq":"Barrackpore","name":"A DEYS MEDICAL","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.8253292,"lng":88.3808216},{"id":"BRX-008","hq":"Barrackpore","name":"Maa Tara Pharmacy","mobile":"","shopAddress":"","geoAddress":"123/104,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"123/104,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7679671,"lng":88.3769716},{"id":"BRX-009","hq":"Barrackpore","name":"DR. PRESCRIPTION","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-010","hq":"Barrackpore","name":"DIAMOND MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"Raja Road,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India","displayAddress":"Raja Road,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India","pin":"","locality":"Sodepur","lat":22.7057403,"lng":88.3744115},{"id":"BRX-011","hq":"Barrackpore","name":"DEYS MEDICAL","mobile":"","shopAddress":"","geoAddress":"18 H,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"18 H,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India","pin":"","locality":"Anandapuri","lat":22.7655373,"lng":88.3754725},{"id":"BRX-012","hq":"Barrackpore","name":"Dayal medical hall","mobile":"","shopAddress":"","geoAddress":"88,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"88,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.6605292,"lng":88.3852479},{"id":"BRX-013","hq":"Barrackpore","name":"DAS PHARMACY","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7238569,"lng":88.3738064},{"id":"BRX-014","hq":"Barrackpore","name":"CURE MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-015","hq":"Barrackpore","name":"CHANDA MEDICAL","mobile":"","shopAddress":"","geoAddress":"1,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"1,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7388419,"lng":88.3701875},{"id":"BRX-016","hq":"Barrackpore","name":"CHAKRABORTY MEDICAL","mobile":"","shopAddress":"","geoAddress":"1,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"1,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6635068,"lng":88.40241},{"id":"BRX-017","hq":"Barrackpore","name":"Bhowmick medical hall","mobile":"","shopAddress":"","geoAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Titagarh","lat":22.7501087,"lng":88.3714892},{"id":"BRX-018","hq":"Barrackpore","name":"ASTHA DRUG HOUSE","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7002997,"lng":88.3811569},{"id":"BRX-019","hq":"Barrackpore","name":"Arogya","mobile":"","shopAddress":"","geoAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","displayAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7244247,"lng":88.3759581},{"id":"BRX-020","hq":"Barrackpore","name":"Arati pharmacy","mobile":"","shopAddress":"","geoAddress":"M98P+CMG,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"M98P+CMG,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.6660643,"lng":88.3866363},{"id":"BRX-021","hq":"Barrackpore","name":"Aragya Niketan","mobile":"","shopAddress":"","geoAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","displayAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7244298,"lng":88.3757953},{"id":"BRX-022","hq":"Barrackpore","name":"Annapurna medical","mobile":"","shopAddress":"","geoAddress":"349,Debpukur,Kolkata,Presidency Division,West Bengal,700121,India","displayAddress":"349,Debpukur,Kolkata,Presidency Division,West Bengal,700121,India","pin":"","locality":"Barrackpore","lat":22.7647088,"lng":88.4052496},{"id":"BRX-023","hq":"Barrackpore","name":"New Blessing","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.663244,"lng":88.4051285},{"id":"BRX-024","hq":"Barrackpore","name":"NAKSHATRA MEDICAL","mobile":"","shopAddress":"","geoAddress":"3/4,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"3/4,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.6635716,"lng":88.3773896},{"id":"BRX-025","hq":"Barrackpore","name":"NABAYAN","mobile":"","shopAddress":"","geoAddress":"19,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","displayAddress":"19,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","pin":"","locality":"Rahara","lat":22.7242287,"lng":88.3786637},{"id":"BRX-026","hq":"Barrackpore","name":"MS LIFE LINE","mobile":"","shopAddress":"","geoAddress":"518,Sodepur,Khardaha,Presidency Division,West Bengal,700114,India","displayAddress":"518,Sodepur,Khardaha,Presidency Division,West Bengal,700114,India","pin":"","locality":"Sodepur","lat":22.7007985,"lng":88.3757004},{"id":"BRX-027","hq":"Barrackpore","name":"Mondal medical","mobile":"","shopAddress":"","geoAddress":"9,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"9,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7245397,"lng":88.3868968},{"id":"BRX-028","hq":"Barrackpore","name":"Meeran medical hall","mobile":"","shopAddress":"","geoAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7402207,"lng":88.3760246},{"id":"BRX-029","hq":"Barrackpore","name":"MEDIVISION","mobile":"","shopAddress":"","geoAddress":"Pansila Culvert,Rahara,Khardaha,Presidency Division,West Bengal,700112,India","displayAddress":"Pansila Culvert,Rahara,Khardaha,Presidency Division,West Bengal,700112,India","pin":"","locality":"Khardaha","lat":22.716915,"lng":88.3880356},{"id":"BRX-030","hq":"Barrackpore","name":"Medinova","mobile":"","shopAddress":"","geoAddress":"Falguni Apartment,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Falguni Apartment,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.663536,"lng":88.3774864},{"id":"BRX-031","hq":"Barrackpore","name":"Medicure","mobile":"","shopAddress":"","geoAddress":"Q95F+8CR,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q95F+8CR,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7584202,"lng":88.3734237},{"id":"BRX-032","hq":"Barrackpore","name":"Medicine House","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.766004,"lng":88.3754825},{"id":"BRX-033","hq":"Barrackpore","name":"MAJUMDER MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"70,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","displayAddress":"70,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","pin":"","locality":"Sodepur","lat":22.7045109,"lng":88.3996037},{"id":"BRX-034","hq":"Barrackpore","name":"MADHUMITA MEDICO","mobile":"","shopAddress":"","geoAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","pin":"","locality":"Belghoria","lat":22.666855,"lng":88.3932054},{"id":"BRX-035","hq":"Barrackpore","name":"MAA pharmacy","mobile":"","shopAddress":"","geoAddress":"M9MM+4JM,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","displayAddress":"M9MM+4JM,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","pin":"","locality":"Agarpara","lat":22.6829131,"lng":88.3840879},{"id":"BRX-036","hq":"Barrackpore","name":"MAA MANASHA MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"Q969+9FV,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q969+9FV,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7609049,"lng":88.3688972},{"id":"BRX-037","hq":"Barrackpore","name":"Lokhnath medical hall","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7520335,"lng":88.3804461},{"id":"BRX-038","hq":"Barrackpore","name":"Life light","mobile":"","shopAddress":"","geoAddress":"27,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"27,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8304726,"lng":88.3823471},{"id":"BRX-039","hq":"Barrackpore","name":"Life Gard","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-040","hq":"Barrackpore","name":"Life Care","mobile":"","shopAddress":"","geoAddress":"towards,Khardaha,Khardaha,Presidency Division,West Bengal,700117,India","displayAddress":"towards,Khardaha,Khardaha,Presidency Division,West Bengal,700117,India","pin":"","locality":"Khardaha","lat":22.7243997,"lng":88.3746328},{"id":"BRX-041","hq":"Barrackpore","name":"L B MEDICINE","mobile":"","shopAddress":"","geoAddress":"18/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"18/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7671418,"lng":88.3729112},{"id":"BRX-042","hq":"Barrackpore","name":"KARUNAMAYEE PHARMACY","mobile":"","shopAddress":"","geoAddress":"4,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"4,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7669035,"lng":88.3805453},{"id":"BRX-043","hq":"Barrackpore","name":"Karuna Medical","mobile":"","shopAddress":"","geoAddress":"Q978+545,Cantonment,Kolkata,Kolkata,West Bengal,700120,India","displayAddress":"Q978+545,Cantonment,Kolkata,Kolkata,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.762881,"lng":88.3653588},{"id":"BRX-044","hq":"Barrackpore","name":"Kamala Medical Hall","mobile":"","shopAddress":"","geoAddress":"Q95F+8G4,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q95F+8G4,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Anandapuri","lat":22.7582809,"lng":88.3738958},{"id":"BRX-045","hq":"Barrackpore","name":"Kalyani medical hall","mobile":"","shopAddress":"","geoAddress":"Q97F+5W9,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q97F+5W9,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Anandapuri","lat":22.7628778,"lng":88.3748635},{"id":"BRX-046","hq":"Barrackpore","name":"Joy Maa Tara Pharmacy","mobile":"","shopAddress":"","geoAddress":"586,Garulia,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"586,Garulia,Kolkata,Presidency Division,West Bengal,743127,India","pin":"","locality":"Barrackpore","lat":22.8157736,"lng":88.3738343},{"id":"BRX-047","hq":"Barrackpore","name":"JEEVANDEEP","mobile":"","shopAddress":"","geoAddress":"R968+4RV,Ichapur,North Barrackpur,Presidency Division,West Bengal,743144,India","displayAddress":"R968+4RV,Ichapur,North Barrackpur,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.8103533,"lng":88.3669698},{"id":"BRX-048","hq":"Barrackpore","name":"JANATA MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"P95M+GH8,Sodepur,Khardaha,Presidency Division,West Bengal,700112,India","displayAddress":"P95M+GH8,Sodepur,Khardaha,Presidency Division,West Bengal,700112,India","pin":"","locality":"Sodepur","lat":22.7087464,"lng":88.3839759},{"id":"BRX-049","hq":"Barrackpore","name":"JAGGANATH MEDICAL STORE","mobile":"","shopAddress":"","geoAddress":"16,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"16,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8302706,"lng":88.3821879},{"id":"BRX-050","hq":"Barrackpore","name":"HAZRA MEDICAL","mobile":"","shopAddress":"","geoAddress":"Shiva Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"Shiva Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Anandapuri","lat":22.7528877,"lng":88.3784623},{"id":"BRX-051","hq":"Barrackpore","name":"Gopal medical hall","mobile":"","shopAddress":"","geoAddress":"P3,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","displayAddress":"P3,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","pin":"","locality":"Sodepur","lat":22.6963377,"lng":88.3926855},{"id":"BRX-052","hq":"Barrackpore","name":"DUTTA MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"530,Rahara,Barrackpore,Presidency Division,West Bengal,700112,India","displayAddress":"530,Rahara,Barrackpore,Presidency Division,West Bengal,700112,India","pin":"","locality":"Rahara","lat":22.7189295,"lng":88.3893808},{"id":"BRX-053","hq":"Barrackpore","name":"Drug house","mobile":"","shopAddress":"","geoAddress":"410,Shyamnagar,Garshyamnagar,Presidency Division,West Bengal,743127,India","displayAddress":"410,Shyamnagar,Garshyamnagar,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8254119,"lng":88.3810035},{"id":"BRX-054","hq":"Barrackpore","name":"Gouri Sankar Medical","mobile":"9231473431","shopAddress":"Barrackpur old calcut","geoAddress":"Sitala Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"Barrackpur old calcut (Sitala Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Anandapuri","lat":22.7582823,"lng":88.3736342},{"id":"BRX-055","hq":"Barrackpore","name":"Das Medical","mobile":"9007314154","shopAddress":"Talpukur","geoAddress":"102,Titagarh,Kolkata,Presidency Division,West Bengal,700108,India","displayAddress":"Talpukur (102,Titagarh,Kolkata,Presidency Division,West Bengal,700108,India)","pin":"700123","locality":"Titagarh","lat":22.7495346,"lng":88.3726651},{"id":"BRX-056","hq":"Barrackpore","name":"Apollo Pharmacy wireless para","mobile":"8232076280","shopAddress":"Barrackpur appollo clinic Wireless p","geoAddress":"321,Jaffarpur Panchanantala,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"Barrackpur appollo clinic Wireless p (321,Jaffarpur Panchanantala,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700112","locality":"Barrackpore","lat":22.7672903,"lng":88.3854353},{"id":"BRX-057","hq":"Barrackpore","name":"Blue Bells Pharmacy Apollo clinic Sodepur","mobile":"9073982308","shopAddress":"Sodpur Girja More Appolo Pha","geoAddress":"16F,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India","displayAddress":"Sodpur Girja More Appolo Pha (16F,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India)","pin":"700115","locality":"Sodepur","lat":22.708759,"lng":88.3742171},{"id":"BRX-058","hq":"Barrackpore","name":"kalyani pharmacy","mobile":"","shopAddress":"","geoAddress":"21/1,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India","displayAddress":"21/1,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India","pin":"","locality":"Titagarh","lat":22.7527077,"lng":88.3782259},{"id":"BRX-059","hq":"Barrackpore","name":"reliable","mobile":"","shopAddress":"","geoAddress":"105/4,Panihati,Barrackpore,Presidency Division,West Bengal,700114,India","displayAddress":"105/4,Panihati,Barrackpore,Presidency Division,West Bengal,700114,India","pin":"","locality":"Panihati","lat":22.7001506,"lng":88.3784077},{"id":"BRX-060","hq":"Barrackpore","name":"Medipoint","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-061","hq":"Barrackpore","name":"Monoroma pharmacy","mobile":"","shopAddress":"","geoAddress":"P94R+RPR,Pansila,Panihati,Presidency Division,West Bengal,700114,India","displayAddress":"P94R+RPR,Pansila,Panihati,Presidency Division,West Bengal,700114,India","pin":"","locality":"Panihati","lat":22.7073505,"lng":88.3915267},{"id":"BRX-062","hq":"Barrackpore","name":"Sarada pharmacy","mobile":"","shopAddress":"","geoAddress":"42,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","displayAddress":"42,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","pin":"","locality":"Rahara","lat":22.7237649,"lng":88.381434},{"id":"BRX-063","hq":"Barrackpore","name":"JOY GURU PHARMACY","mobile":"","shopAddress":"","geoAddress":"364/8,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"364/8,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8305565,"lng":88.3819181},{"id":"BRX-064","hq":"Barrackpore","name":"KAMALA DRUG HOUSE","mobile":"","shopAddress":"","geoAddress":"134,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","displayAddress":"134,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.8094911,"lng":88.3720952},{"id":"BRX-065","hq":"Barrackpore","name":"DRUG LAND","mobile":"","shopAddress":"","geoAddress":"SBI Ichapore branch,,Ichapur,Presidency Division,West Bengal,743144,India","displayAddress":"SBI Ichapore branch,,Ichapur,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.8053009,"lng":88.3707245},{"id":"BRX-066","hq":"Barrackpore","name":"GOURI MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","pin":"","locality":"Belghoria","lat":22.666855,"lng":88.3932054},{"id":"BRX-067","hq":"Barrackpore","name":"VISALLYA","mobile":"","shopAddress":"","geoAddress":"2,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"2,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Anandapuri","lat":22.7584296,"lng":88.3739003},{"id":"BRX-068","hq":"Barrackpore","name":"Uposome medical","mobile":"","shopAddress":"","geoAddress":"22/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"22/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7669916,"lng":88.3789915},{"id":"BRX-069","hq":"Barrackpore","name":"The Rahara medical hall","mobile":"","shopAddress":"","geoAddress":"157/69,Rahara,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"157/69,Rahara,Barrackpore,Presidency Division,West Bengal,700119,India","pin":"","locality":"Rahara","lat":22.7244845,"lng":88.3868988},{"id":"BRX-070","hq":"Barrackpore","name":"THE NOMITA PHARMACY","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-071","hq":"Barrackpore","name":"The Namita Medico","mobile":"","shopAddress":"","geoAddress":"65,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","displayAddress":"65,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.7954711,"lng":88.3683947},{"id":"BRX-072","hq":"Barrackpore","name":"TARA MAYEE PHARMACY","mobile":"","shopAddress":"","geoAddress":"165,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"165,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7680149,"lng":88.3771449},{"id":"BRX-073","hq":"Barrackpore","name":"SUSWASTHA","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7582854,"lng":88.3739085},{"id":"BRX-074","hq":"Barrackpore","name":"Susastha","mobile":"","shopAddress":"","geoAddress":"9,Rahara,Khardaha,Presidency Division,West Bengal,700119,India","displayAddress":"9,Rahara,Khardaha,Presidency Division,West Bengal,700119,India","pin":"","locality":"Khardaha","lat":22.7248608,"lng":88.3952746},{"id":"BRX-075","hq":"Barrackpore","name":"SURAKHA MEDICAL","mobile":"","shopAddress":"","geoAddress":"Q98M+PPM,Anandapuri,Barrackpur Cantonment,Presidency Division,West Bengal,700120,India","displayAddress":"Q98M+PPM,Anandapuri,Barrackpur Cantonment,Presidency Division,West Bengal,700120,India","pin":"","locality":"Anandapuri","lat":22.7668962,"lng":88.3841893},{"id":"BRX-076","hq":"Barrackpore","name":"SUJATA MEDICAL","mobile":"","shopAddress":"","geoAddress":"Q9GR+C2P,Mohan Pur,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"Q9GR+C2P,Mohan Pur,Barrackpore,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7760629,"lng":88.3900583},{"id":"BRX-077","hq":"Barrackpore","name":"Sudha Medical Hall","mobile":"","shopAddress":"","geoAddress":"51,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"51,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7376776,"lng":88.3818647},{"id":"BRX-078","hq":"Barrackpore","name":"SUDHA MEDICAL","mobile":"","shopAddress":"","geoAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","displayAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7221652,"lng":88.3736292},{"id":"BRX-079","hq":"Barrackpore","name":"Sree krishna medical stores","mobile":"","shopAddress":"","geoAddress":"25,Nimta,Kolkata,Presidency Division,West Bengal,700049,India","displayAddress":"25,Nimta,Kolkata,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6647112,"lng":88.4005242},{"id":"BRX-080","hq":"Barrackpore","name":"SREE GURU MEDICDL STORES","mobile":"","shopAddress":"","geoAddress":"37/1,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India","displayAddress":"37/1,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India","pin":"","locality":"Rahara","lat":22.7236762,"lng":88.3837314},{"id":"BRX-081","hq":"Barrackpore","name":"Sree Guru medical hall","mobile":"","shopAddress":"","geoAddress":"34,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","displayAddress":"34,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","pin":"","locality":"Sodepur","lat":22.7043238,"lng":88.3992659},{"id":"BRX-082","hq":"Barrackpore","name":"Sree Durga medical hall","mobile":"","shopAddress":"","geoAddress":"343,Birati,Kolkata,Presidency Division,West Bengal,700051,India","displayAddress":"343,Birati,Kolkata,Presidency Division,West Bengal,700051,India","pin":"","locality":"Birati","lat":22.6626982,"lng":88.4184025},{"id":"BRX-083","hq":"Barrackpore","name":"SONU MEDICAL","mobile":"","shopAddress":"","geoAddress":"P9Rc+Rx2,Titagarh,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"P9Rc+Rx2,Titagarh,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.74213,"lng":88.372395},{"id":"BRX-084","hq":"Barrackpore","name":"Sitala pharmacy","mobile":"","shopAddress":"","geoAddress":"50, Anandapuri Rd, Anandapuri, Barrackpore, West Bengal 700122, India","displayAddress":"50, Anandapuri Rd, Anandapuri, Barrackpore, West Bengal 700122, India","pin":"","locality":"Anandapuri","lat":22.7583448,"lng":88.3738978},{"id":"BRX-085","hq":"Barrackpore","name":"SISTRY","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-086","hq":"Barrackpore","name":"SHYAMA MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"137,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"137,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7401356,"lng":88.3761547},{"id":"BRX-087","hq":"Barrackpore","name":"Sevalaya","mobile":"","shopAddress":"","geoAddress":"R9HM+VV5,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"R9HM+VV5,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8295748,"lng":88.3848901},{"id":"BRX-088","hq":"Barrackpore","name":"Santiprava medical hall","mobile":"","shopAddress":"","geoAddress":"13,Sodepur,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"13,Sodepur,Kolkata,Presidency Division,West Bengal,700083,India","pin":"","locality":"Sodepur","lat":22.7003238,"lng":88.3812942},{"id":"BRX-089","hq":"Barrackpore","name":"SANJEEVANI","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7554161,"lng":88.3765921},{"id":"BRX-090","hq":"Barrackpore","name":"Saleha medicin hall","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-091","hq":"Barrackpore","name":"Saha Medical Hall","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7005411,"lng":88.3814199},{"id":"BRX-092","hq":"Barrackpore","name":"S P Medical","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-093","hq":"Barrackpore","name":"S N MEDICO","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7241656,"lng":88.3843289},{"id":"BRX-094","hq":"Barrackpore","name":"Roy pharmacy","mobile":"","shopAddress":"","geoAddress":"Barrackpore,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Barrackpore,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7615012,"lng":88.3722115},{"id":"BRX-095","hq":"Barrackpore","name":"Roy Company","mobile":"","shopAddress":"","geoAddress":"Q95F+C5J,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q95F+C5J,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7585917,"lng":88.3729073},{"id":"BRX-096","hq":"Barrackpore","name":"Romi Medical","mobile":"","shopAddress":"","geoAddress":"83,Titagarh,Titagarh,Presidency Division,West Bengal,700119,India","displayAddress":"83,Titagarh,Titagarh,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7389298,"lng":88.3789677},{"id":"BRX-097","hq":"Barrackpore","name":"Rogmukti","mobile":"","shopAddress":"","geoAddress":"Q969+8MG,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q969+8MG,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.760931,"lng":88.3689973},{"id":"BRX-098","hq":"Barrackpore","name":"Remedy 1","mobile":"","shopAddress":"","geoAddress":"Kolkata,,Kolkata,Presidency Division,West Bengal,700120,India","displayAddress":"Kolkata,,Kolkata,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7582191,"lng":88.3707176},{"id":"BRX-099","hq":"Barrackpore","name":"RAHARA PHARMACY","mobile":"","shopAddress":"","geoAddress":"P9FJ+VH3,Rahara,Khardaha,Presidency Division,West Bengal,700118,India","displayAddress":"P9FJ+VH3,Rahara,Khardaha,Presidency Division,West Bengal,700118,India","pin":"","locality":"Khardaha","lat":22.7248394,"lng":88.3814084},{"id":"BRX-100","hq":"Barrackpore","name":"RADHAKRISHNA","mobile":"","shopAddress":"","geoAddress":"14,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","displayAddress":"14,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","pin":"","locality":"Rahara","lat":22.7243238,"lng":88.3794108},{"id":"BRX-101","hq":"Barrackpore","name":"Prava medical hall","mobile":"","shopAddress":"","geoAddress":"Sodepur Station Road,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","displayAddress":"Sodepur Station Road,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","pin":"","locality":"Sodepur","lat":22.7008693,"lng":88.3750944},{"id":"BRX-102","hq":"Barrackpore","name":"PRATIMA MEDICAL","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7262848,"lng":88.372442},{"id":"BRX-103","hq":"Barrackpore","name":"Pradip Medical centre","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7082677,"lng":88.3867292},{"id":"BRX-104","hq":"Barrackpore","name":"Popular Pharmacy","mobile":"","shopAddress":"","geoAddress":"8,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"8,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Anandapuri","lat":22.7695085,"lng":88.3773737},{"id":"BRX-105","hq":"Barrackpore","name":"PAUL PHARMAY","mobile":"","shopAddress":"","geoAddress":"62,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"62,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Anandapuri","lat":22.7576055,"lng":88.3741698},{"id":"BRX-106","hq":"Barrackpore","name":"Paul Medical hall","mobile":"","shopAddress":"","geoAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Titagarh","lat":22.7501087,"lng":88.3714892},{"id":"BRX-107","hq":"Barrackpore","name":"Parthana Medicos","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7954711,"lng":88.3683947},{"id":"BRX-108","hq":"Barrackpore","name":"NRG Medico","mobile":"","shopAddress":"","geoAddress":"Sodepur Government Housing Estate Block-1,Sodepur,Barrackpore,Presidency Division,West Bengal,700114,India","displayAddress":"Sodepur Government Housing Estate Block-1,Sodepur,Barrackpore,Presidency Division,West Bengal,700114,India","pin":"","locality":"Sodepur","lat":22.7007707,"lng":88.3792734},{"id":"BRX-109","hq":"Barrackpore","name":"NOMITA PHARMACY","mobile":"","shopAddress":"","geoAddress":"14/2,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"14/2,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.774844,"lng":88.3701989},{"id":"BRX-110","hq":"Barrackpore","name":"NOMITA MEDICOS","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-111","hq":"Barrackpore","name":"Niramoy -BT Road-","mobile":"","shopAddress":"","geoAddress":"5/4,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","displayAddress":"5/4,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7221692,"lng":88.3738404},{"id":"BRX-112","hq":"Barrackpore","name":"Niramoy","mobile":"","shopAddress":"","geoAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","displayAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7221652,"lng":88.3736292},{"id":"BRX-113","hq":"Barrackpore","name":"New Shyama Pharmacy","mobile":"","shopAddress":"","geoAddress":"Brahmsthan,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"Brahmsthan,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7438192,"lng":88.372673},{"id":"BRX-114","hq":"Barrackpore","name":"NEW RADHAKRISHNA MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"322a,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"322a,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7671017,"lng":88.3718477},{"id":"BRX-115","hq":"Barrackpore","name":"New Mondal Pharmacy","mobile":"","shopAddress":"","geoAddress":"Q9R9+C2J,Nawabganj,Ichhapur Defence Estate,Presidency Division,West Bengal,743144,India","displayAddress":"Q9R9+C2J,Nawabganj,Ichhapur Defence Estate,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.7910912,"lng":88.3674583},{"id":"BRX-116","hq":"Barrackpore","name":"NEW MATRI MEDIACL HALL","mobile":"","shopAddress":"","geoAddress":"Block C,Panihati,Kolkata,Presidency Division,West Bengal,700114,India","displayAddress":"Block C,Panihati,Kolkata,Presidency Division,West Bengal,700114,India","pin":"","locality":"Panihati","lat":22.6994736,"lng":88.3731856},{"id":"BRX-117","hq":"Barrackpore","name":"NEW LIFE","mobile":"","shopAddress":"","geoAddress":"21,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"21,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6648079,"lng":88.4003404},{"id":"BRX-118","hq":"Barrackpore","name":"New haque medical hall","mobile":"","shopAddress":"","geoAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7401931,"lng":88.376025},{"id":"BRX-119","hq":"Barrackpore","name":"Blue Print","mobile":"9831489649","shopAddress":"Agarpara South station road","geoAddress":"237,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","displayAddress":"Agarpara South station road (237,Agarpara,Panihati,Presidency Division,West Bengal,700109,India)","pin":"700109","locality":"Agarpara","lat":22.6807055,"lng":88.3824485},{"id":"BRX-120","hq":"Barrackpore","name":"Dewan Medicale Hall","mobile":"9674644557","shopAddress":"B.T Road Khardaha, Sukchar","geoAddress":"12,Khardah,Barrackpore,Presidency Division,West Bengal,700115,India","displayAddress":"B.T Road Khardaha, Sukchar (12,Khardah,Barrackpore,Presidency Division,West Bengal,700115,India)","pin":"700115","locality":"Khardaha","lat":22.7124365,"lng":88.3731262},{"id":"BRX-121","hq":"Barrackpore","name":"Paul Medical Store","mobile":"9231558875","shopAddress":"Belghoria","geoAddress":"10 no,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Belghoria","pin":"700056","locality":"Belghoria","lat":22.6618897,"lng":88.3855567},{"id":"BRX-122","hq":"Barrackpore","name":"Dipali Medical","mobile":"8965554783","shopAddress":"Ghola","geoAddress":"191,Sodepur,Panihati,Presidency Division,West Bengal,700110,India","displayAddress":"Ghola (191,Sodepur,Panihati,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.6958116,"lng":88.3962234},{"id":"BRX-123","hq":"Barrackpore","name":"Das Medical","mobile":"9658756985","shopAddress":"Ghola bus stand","geoAddress":"MCV3+3CJ,Sodepur,Panihati,Presidency Division,West Bengal,700111,India","displayAddress":"Ghola bus stand (MCV3+3CJ,Sodepur,Panihati,Presidency Division,West Bengal,700111,India)","pin":"700110","locality":"Sodepur","lat":22.6927362,"lng":88.4034222},{"id":"BRX-124","hq":"Barrackpore","name":"Bhadra Medicine","mobile":"9886645668","shopAddress":"Ghola Panihati HB","geoAddress":"3,Sodepur,Panihati,Presidency Division,West Bengal,700110,India","displayAddress":"Ghola Panihati HB (3,Sodepur,Panihati,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.6964281,"lng":88.3937157},{"id":"BRX-125","hq":"Barrackpore","name":"Kepi Pharmacy Titaghar","mobile":"9856325485","shopAddress":"Titaghar","geoAddress":"6,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"Titaghar (6,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India)","pin":"700119","locality":"Titagarh","lat":22.7386116,"lng":88.3697515},{"id":"BRX-126","hq":"Barrackpore","name":"Priyanka Medical","mobile":"7797809143","shopAddress":"Sodpur Desbondhu Nagar","geoAddress":"477,Sodepur,Kolkata,Presidency Division,West Bengal,700114,India","displayAddress":"Sodpur Desbondhu Nagar (477,Sodepur,Kolkata,Presidency Division,West Bengal,700114,India)","pin":"700110","locality":"Sodepur","lat":22.7006748,"lng":88.3791203},{"id":"BRX-127","hq":"Barrackpore","name":"Kepi Pharma","mobile":"9632544785","shopAddress":"Barrackpore Feeder Road","geoAddress":"Q95C+64H,,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"Barrackpore Feeder Road (Q95C+64H,,Barrackpore,Presidency Division,West Bengal,700123,India)","pin":"700123","locality":"Barrackpore","lat":22.7580757,"lng":88.3703589},{"id":"BRX-128","hq":"Barrackpore","name":"Beetle Care Pharmacy","mobile":"7031946013","shopAddress":"Old Nimta Road","geoAddress":"18/B1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Old Nimta Road (18/B1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6666705,"lng":88.3855573},{"id":"BRX-129","hq":"Barrackpore","name":"Verma Health Care","mobile":"9330435901","shopAddress":"Belghoria Nimta","geoAddress":"26,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Belghoria Nimta (26,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6666462,"lng":88.3855732},{"id":"BRX-130","hq":"Barrackpore","name":"Renuka Medical Hall","mobile":"9866324486","shopAddress":"Ramkrishna mission Road","geoAddress":"","displayAddress":"Ramkrishna mission Road","pin":"700056","locality":"Barrackpore","lat":22.6610997,"lng":88.3927951},{"id":"BRX-131","hq":"Barrackpore","name":"Medigate","mobile":"9433016688","shopAddress":"B T Road Talpukur","geoAddress":"2, Barrackpore Trunk Rd,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India","displayAddress":"B T Road Talpukur (2, Barrackpore Trunk Rd,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India)","pin":"700123","locality":"Titagarh","lat":22.7493408,"lng":88.3722409},{"id":"BRX-132","hq":"Barrackpore","name":"Sustha jeevan pharmacy","mobile":"7595873700","shopAddress":"Kalyani express way","geoAddress":"East side of,Babanpur,Kolkata,Presidency Division,West Bengal,743122,India","displayAddress":"Kalyani express way (East side of,Babanpur,Kolkata,Presidency Division,West Bengal,743122,India)","pin":"700112","locality":"Barrackpore","lat":22.7826712,"lng":88.3885181},{"id":"BRX-133","hq":"Barrackpore","name":"Anita Medical Hall","mobile":"8240992038","shopAddress":"Old Nimta Road","geoAddress":"SHOP NO. 2,Nandan Nagar,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"Old Nimta Road (SHOP NO. 2,Nandan Nagar,Kolkata,Presidency Division,West Bengal,700083,India)","pin":"700083","locality":"Nimta","lat":22.6666395,"lng":88.393804},{"id":"BRX-134","hq":"Barrackpore","name":"Living Healthy","mobile":"8552248866","shopAddress":"Belghoria near A.K Medical","geoAddress":"73,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Belghoria near A.K Medical (73,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6721416,"lng":88.3806445},{"id":"BRX-135","hq":"Barrackpore","name":"Shyama Medical Hall","mobile":"9038564001","shopAddress":"8, Umesh Mukherjee Road Belghoria","geoAddress":"8/1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"8, Umesh Mukherjee Road Belghoria (8/1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6617893,"lng":88.3854164},{"id":"BRX-136","hq":"Barrackpore","name":"Sarada Nursing Home Pharmacy wareless more","mobile":"7003747642","shopAddress":"Barrackpur wareless more","geoAddress":"ROYAL PARK,Patulia,Kolkata,Presidency Division,West Bengal,700121,India","displayAddress":"Barrackpur wareless more (ROYAL PARK,Patulia,Kolkata,Presidency Division,West Bengal,700121,India)","pin":"700120","locality":"Barrackpore","lat":22.7656954,"lng":88.3884513},{"id":"BRX-137","hq":"Barrackpore","name":"True Care ( Maa Sarada Pharmacy)","mobile":"7003351176","shopAddress":"Sodpur H.B Nataghar","geoAddress":"Holding no.199, Natagarh Main Road, Ground Floor P.O. Natagarh,Sodepur,Panihati,Dist,West Bengal,700110,India","displayAddress":"Sodpur H.B Nataghar (Holding no.199, Natagarh Main Road, Ground Floor P.O. Natagarh,Sodepur,Panihati,Dist,West Bengal,700110,India)","pin":"700113","locality":"Sodepur","lat":22.7017197,"lng":88.39554},{"id":"BRX-138","hq":"Barrackpore","name":"Metrodora Chemist Nimta","mobile":"8965321456","shopAddress":"Belghoria Padmapukur nimta","geoAddress":"76/89,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"Belghoria Padmapukur nimta (76/89,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Belghoria","lat":22.6628886,"lng":88.4063747},{"id":"BRX-139","hq":"Barrackpore","name":"Drug Land Chemist","mobile":"9330975633","shopAddress":"Belghoria Padmapukur","geoAddress":"Saaj Tower,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"Belghoria Padmapukur (Saaj Tower,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Belghoria","lat":22.6630775,"lng":88.4058162},{"id":"BRX-140","hq":"Barrackpore","name":"MEDPLUS MB Road Padmapukur","mobile":"7605097725","shopAddress":"Belghoria Nimta Padmapukur","geoAddress":"MC73+8RG,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"Belghoria Nimta Padmapukur (MC73+8RG,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Belghoria","lat":22.6633054,"lng":88.4045434},{"id":"BRX-141","hq":"Barrackpore","name":"Living Healthy Nimta","mobile":"9836855112","shopAddress":"M.B. Road Nimta Padmapukur","geoAddress":"MC73+8QX,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"M.B. Road Nimta Padmapukur (MC73+8QX,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Nimta","lat":22.6632998,"lng":88.4045157},{"id":"BRX-142","hq":"Barrackpore","name":"Get Well Soon Pharmacy","mobile":"9874780807","shopAddress":"Sodpur Girja More","geoAddress":"traffic more,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India","displayAddress":"Sodpur Girja More (traffic more,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India)","pin":"700111","locality":"Sodepur","lat":22.7036119,"lng":88.374516},{"id":"BRX-143","hq":"Barrackpore","name":"Sterling Pharmacy","mobile":"9652354128","shopAddress":"Sodpur Girja more","geoAddress":"17,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India","displayAddress":"Sodpur Girja more (17,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India)","pin":"700111","locality":"Sodepur","lat":22.7036117,"lng":88.374465},{"id":"BRX-144","hq":"Barrackpore","name":"M/S Jeebandeep","mobile":"9339149429","shopAddress":"Khardah","geoAddress":"Regent Park,Rahara,Khardaha,Presidency Division,West Bengal,700118,India","displayAddress":"Khardah","pin":"700115","locality":"Khardaha","lat":22.7239321,"lng":88.3868694},{"id":"BRX-145","hq":"Barrackpore","name":"Panacea Medicine Store","mobile":"9835214756","shopAddress":"Ichapur, Store bazar","geoAddress":"HOLDING NO-146,GHOSH PARA ROAD, STORE BAZAR,WARD NO-6,P.O-ICHAPUR, P.S,Noapara,Kolkata,Presidency Division,West Bengal,743144,India","displayAddress":"Ichapur, Store bazar (HOLDING NO-146,GHOSH PARA ROAD, STORE BAZAR,WARD NO-6,P.O-ICHAPUR, P.S,Noapara,Kolkata,Presidency Division,West Bengal,743144,India)","pin":"743144","locality":"Ichapur","lat":22.8059951,"lng":88.3708364},{"id":"BRX-146","hq":"Barrackpore","name":"Medicine House","mobile":"8565552266","shopAddress":"Shyamnagar , Ghosh para Road","geoAddress":"R9HJ+V4W,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"Shyamnagar , Ghosh para Road (R9HJ+V4W,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8297618,"lng":88.380404},{"id":"BRX-147","hq":"Barrackpore","name":"The Medicine World","mobile":"9285366895","shopAddress":"Shyamnagar K.P road","geoAddress":"169,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"Shyamnagar K.P road (169,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8377983,"lng":88.3905991},{"id":"BRX-148","hq":"Barrackpore","name":"MedPlus","mobile":"8965332214","shopAddress":"245/1 East K.P Road Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"245/1 East K.P Road Shyamnagar (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378065,"lng":88.3922735},{"id":"BRX-149","hq":"Barrackpore","name":"M/S, Lokenath Medical Hall","mobile":"9632512478","shopAddress":"244/1 East Kapte Road","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"244/1 East Kapte Road (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.837813,"lng":88.3922833},{"id":"BRX-150","hq":"Barrackpore","name":"Dey Pharmacy","mobile":"8963511239","shopAddress":"65/1/1, East Kaptey Road","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"65/1/1, East Kaptey Road (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378234,"lng":88.3922776},{"id":"BRX-151","hq":"Barrackpore","name":"Sabitry Medical","mobile":"9865231455","shopAddress":"Nehuru market Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"Nehuru market Shyamnagar (Nehru Market,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India)","pin":"742137","locality":"Shyamnagar","lat":22.8378612,"lng":88.3922704},{"id":"BRX-152","hq":"Barrackpore","name":"Mesars S.S Medico","mobile":"9062321453","shopAddress":"123/7, Kaptey para , Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"123/7, Kaptey para , Shyamnagar (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378539,"lng":88.3923398},{"id":"BRX-153","hq":"Barrackpore","name":"M/S Life care pharmacy","mobile":"8965236542","shopAddress":"123/7, East kapty para Road, Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"123/7, East kapty para Road, Shyamnagar (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378611,"lng":88.3923471},{"id":"BRX-154","hq":"Barrackpore","name":"Mamata Medical Hall","mobile":"9830274881","shopAddress":"B H. 44/1/7, M.B Road , Birati","geoAddress":"588,Birati,North Dumdum,Presidency Division,West Bengal,700051,India","displayAddress":"B H. 44/1/7, M.B Road , Birati (588,Birati,North Dumdum,Presidency Division,West Bengal,700051,India)","pin":"700051","locality":"Birati","lat":22.6634396,"lng":88.4249596},{"id":"BRX-155","hq":"Barrackpore","name":"Sunanda Pharmacy","mobile":"9836440488","shopAddress":"Swami Vivekanand Road, Nimta , Birati station","geoAddress":"1/2,Birati,North Dumdum,Presidency Division,West Bengal,700051,India","displayAddress":"Swami Vivekanand Road, Nimta , Birati station (1/2,Birati,North Dumdum,Presidency Division,West Bengal,700051,India)","pin":"700051","locality":"Nimta","lat":22.6628835,"lng":88.4249568},{"id":"BRX-156","hq":"Barrackpore","name":"Mahua Pharmacy","mobile":"9865214358","shopAddress":"114, Barasath Road , Barrackpur road near Apollo clinic","geoAddress":"Apollo Clinic,Chakraborty Para,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"114, Barasath Road , Barrackpur road near Apollo clinic (Apollo Clinic,Chakraborty Para,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Barrackpore","lat":22.767054,"lng":88.3832907},{"id":"BRX-157","hq":"Barrackpore","name":"Sarada Pharmacy","mobile":"9231473431","shopAddress":"114, Barasath Road, Barrackpur","geoAddress":"38/113,Titagarh,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"114, Barasath Road, Barrackpur (38/113,Titagarh,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Titagarh","lat":22.7668983,"lng":88.3835591},{"id":"BRX-158","hq":"Barrackpore","name":"Medicine point","mobile":"6291984165","shopAddress":"103/2, Barrackpore - Barasat Rd, Nona Chandanpukur, Anandapuri","geoAddress":"Apollo Clinic Barrackpore-Barasat Rd,Jaffarpur Panchanantala,Barrackpur Cantonment,Presidency Division,West Bengal,700122,India","displayAddress":"103/2, Barrackpore - Barasat Rd, Nona Chandanpukur, Anandapuri (Apollo Clinic Barrackpore-Barasat Rd,Jaffarpur Panchanantala,Barrackpur Cantonment,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Anandapuri","lat":22.767294,"lng":88.3851595},{"id":"BRX-159","hq":"Barrackpore","name":"Dhanwantari Chemist","mobile":"9748740369","shopAddress":"98/28, S.N. Banerjee Road","geoAddress":"LABANYA APARTMENT,,Kolkata,Presidency Division,West Bengal,700120,India","displayAddress":"98/28, S.N. Banerjee Road (LABANYA APARTMENT,,Kolkata,Presidency Division,West Bengal,700120,India)","pin":"700120","locality":"Barrackpore","lat":22.7614002,"lng":88.3693719},{"id":"BRX-160","hq":"Barrackpore","name":"Frankross khardah","mobile":"8334077777","shopAddress":"Khardah station Road 43/28/1, I C road Rahara","geoAddress":"76/29,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India","displayAddress":"Khardah station Road 43/28/1, I C road Rahara (76/29,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India)","pin":"700118","locality":"Khardaha","lat":22.7237667,"lng":88.3813928},{"id":"BRX-161","hq":"Barrackpore","name":"Sanvee Drugland","mobile":"9830894903","shopAddress":"Kallyan Nagar","geoAddress":"P98Q+X8F,Rahara,Kolkata,Kolkata,West Bengal,700112,India","displayAddress":"Kallyan Nagar (P98Q+X8F,Rahara,Kolkata,Kolkata,West Bengal,700112,India)","pin":"700112","locality":"Rahara","lat":22.7174898,"lng":88.3882383},{"id":"BRX-162","hq":"Barrackpore","name":"Matri Medical Hall","mobile":"9874293528","shopAddress":"133/2, K.K. Ram Das Road Nimta","geoAddress":"51,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"133/2, K.K. Ram Das Road Nimta (51,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Nimta","lat":22.6670978,"lng":88.4094028},{"id":"BRX-163","hq":"Barrackpore","name":"Prasadji Medical Point","mobile":"9147379833","shopAddress":"Raja Super Market Titagarh","geoAddress":"P9Rc+Rx2,Titagarh,Titagarh,Kolkata,West Bengal,700119,India","displayAddress":"Raja Super Market Titagarh (P9Rc+Rx2,Titagarh,Titagarh,Kolkata,West Bengal,700119,India)","pin":"700119","locality":"Titagarh","lat":22.7421564,"lng":88.3724609}];
+    let CHEMISTS = [{"id":"BRX-001","hq":"Barrackpore","name":"Radha Gobindo Medical Hall","mobile":"9830942157","shopAddress":"Sodpur apanshila","geoAddress":"155,Sodepur,Barrackpore,Presidency Division,West Bengal,700110,India","displayAddress":"Sodpur apanshila (155,Sodepur,Barrackpore,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.7126503,"lng":88.3855112},{"id":"BRX-002","hq":"Barrackpore","name":"Royal Pharmacy","mobile":"8622862283","shopAddress":"SODPUR HB TOWN","geoAddress":"Sidharth Nest,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","displayAddress":"SODPUR HB TOWN (Sidharth Nest,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.6962053,"lng":88.3922313},{"id":"BRX-003","hq":"Barrackpore","name":"Friends Medical","mobile":"9007226335","shopAddress":"A.M Road , Nataghar, Kadamtala Bazar","geoAddress":"4,Natagarh,Panihati,Presidency Division,West Bengal,700113,India","displayAddress":"A.M Road , Nataghar, Kadamtala Bazar (4,Natagarh,Panihati,Presidency Division,West Bengal,700113,India)","pin":"700113","locality":"Panihati","lat":22.7051468,"lng":88.4008342},{"id":"BRX-004","hq":"Barrackpore","name":"Anandamayee Pharmacy","mobile":"","shopAddress":"","geoAddress":"68,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"68,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6630814,"lng":88.4051426},{"id":"BRX-005","hq":"Barrackpore","name":"AMAAN PHARMACY","mobile":"","shopAddress":"","geoAddress":"P9FW+HJ5,Rahara,Kolkata,Presidency Division,West Bengal,700118,India","displayAddress":"P9FW+HJ5,Rahara,Kolkata,Presidency Division,West Bengal,700118,India","pin":"","locality":"Rahara","lat":22.7239137,"lng":88.3964249},{"id":"BRX-006","hq":"Barrackpore","name":"Adhikary Medical Hall","mobile":"","shopAddress":"","geoAddress":"M9JW+GVH,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","displayAddress":"M9JW+GVH,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","pin":"","locality":"Agarpara","lat":22.6814131,"lng":88.3970852},{"id":"BRX-007","hq":"Barrackpore","name":"A DEYS MEDICAL","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.8253292,"lng":88.3808216},{"id":"BRX-008","hq":"Barrackpore","name":"Maa Tara Pharmacy","mobile":"","shopAddress":"","geoAddress":"123/104,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"123/104,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7679671,"lng":88.3769716},{"id":"BRX-009","hq":"Barrackpore","name":"DR. PRESCRIPTION","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-010","hq":"Barrackpore","name":"DIAMOND MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"Raja Road,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India","displayAddress":"Raja Road,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India","pin":"","locality":"Sodepur","lat":22.7057403,"lng":88.3744115},{"id":"BRX-011","hq":"Barrackpore","name":"DEYS MEDICAL","mobile":"","shopAddress":"","geoAddress":"18 H,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"18 H,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India","pin":"","locality":"Anandapuri","lat":22.7655373,"lng":88.3754725},{"id":"BRX-012","hq":"Barrackpore","name":"Dayal medical hall","mobile":"","shopAddress":"","geoAddress":"88,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"88,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.6605292,"lng":88.3852479},{"id":"BRX-013","hq":"Barrackpore","name":"DAS PHARMACY","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7238569,"lng":88.3738064},{"id":"BRX-014","hq":"Barrackpore","name":"CURE MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-015","hq":"Barrackpore","name":"CHANDA MEDICAL","mobile":"","shopAddress":"","geoAddress":"1,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"1,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7388419,"lng":88.3701875},{"id":"BRX-016","hq":"Barrackpore","name":"CHAKRABORTY MEDICAL","mobile":"","shopAddress":"","geoAddress":"1,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"1,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6635068,"lng":88.40241},{"id":"BRX-017","hq":"Barrackpore","name":"Bhowmick medical hall","mobile":"","shopAddress":"","geoAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Titagarh","lat":22.7501087,"lng":88.3714892},{"id":"BRX-018","hq":"Barrackpore","name":"ASTHA DRUG HOUSE","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7002997,"lng":88.3811569},{"id":"BRX-019","hq":"Barrackpore","name":"Arogya","mobile":"","shopAddress":"","geoAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","displayAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7244247,"lng":88.3759581},{"id":"BRX-020","hq":"Barrackpore","name":"Arati pharmacy","mobile":"","shopAddress":"","geoAddress":"M98P+CMG,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"M98P+CMG,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.6660643,"lng":88.3866363},{"id":"BRX-021","hq":"Barrackpore","name":"Aragya Niketan","mobile":"","shopAddress":"","geoAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","displayAddress":"137,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7244298,"lng":88.3757953},{"id":"BRX-022","hq":"Barrackpore","name":"Annapurna medical","mobile":"","shopAddress":"","geoAddress":"349,Debpukur,Kolkata,Presidency Division,West Bengal,700121,India","displayAddress":"349,Debpukur,Kolkata,Presidency Division,West Bengal,700121,India","pin":"","locality":"Barrackpore","lat":22.7647088,"lng":88.4052496},{"id":"BRX-023","hq":"Barrackpore","name":"New Blessing","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.663244,"lng":88.4051285},{"id":"BRX-024","hq":"Barrackpore","name":"NAKSHATRA MEDICAL","mobile":"","shopAddress":"","geoAddress":"3/4,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"3/4,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.6635716,"lng":88.3773896},{"id":"BRX-025","hq":"Barrackpore","name":"NABAYAN","mobile":"","shopAddress":"","geoAddress":"19,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","displayAddress":"19,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","pin":"","locality":"Rahara","lat":22.7242287,"lng":88.3786637},{"id":"BRX-026","hq":"Barrackpore","name":"MS LIFE LINE","mobile":"","shopAddress":"","geoAddress":"518,Sodepur,Khardaha,Presidency Division,West Bengal,700114,India","displayAddress":"518,Sodepur,Khardaha,Presidency Division,West Bengal,700114,India","pin":"","locality":"Sodepur","lat":22.7007985,"lng":88.3757004},{"id":"BRX-027","hq":"Barrackpore","name":"Mondal medical","mobile":"","shopAddress":"","geoAddress":"9,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"9,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7245397,"lng":88.3868968},{"id":"BRX-028","hq":"Barrackpore","name":"Meeran medical hall","mobile":"","shopAddress":"","geoAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7402207,"lng":88.3760246},{"id":"BRX-029","hq":"Barrackpore","name":"MEDIVISION","mobile":"","shopAddress":"","geoAddress":"Pansila Culvert,Rahara,Khardaha,Presidency Division,West Bengal,700112,India","displayAddress":"Pansila Culvert,Rahara,Khardaha,Presidency Division,West Bengal,700112,India","pin":"","locality":"Khardaha","lat":22.716915,"lng":88.3880356},{"id":"BRX-030","hq":"Barrackpore","name":"Medinova","mobile":"","shopAddress":"","geoAddress":"Falguni Apartment,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Falguni Apartment,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","pin":"","locality":"Belghoria","lat":22.663536,"lng":88.3774864},{"id":"BRX-031","hq":"Barrackpore","name":"Medicure","mobile":"","shopAddress":"","geoAddress":"Q95F+8CR,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q95F+8CR,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7584202,"lng":88.3734237},{"id":"BRX-032","hq":"Barrackpore","name":"Medicine House","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.766004,"lng":88.3754825},{"id":"BRX-033","hq":"Barrackpore","name":"MAJUMDER MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"70,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","displayAddress":"70,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","pin":"","locality":"Sodepur","lat":22.7045109,"lng":88.3996037},{"id":"BRX-034","hq":"Barrackpore","name":"MADHUMITA MEDICO","mobile":"","shopAddress":"","geoAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","pin":"","locality":"Belghoria","lat":22.666855,"lng":88.3932054},{"id":"BRX-035","hq":"Barrackpore","name":"MAA pharmacy","mobile":"","shopAddress":"","geoAddress":"M9MM+4JM,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","displayAddress":"M9MM+4JM,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","pin":"","locality":"Agarpara","lat":22.6829131,"lng":88.3840879},{"id":"BRX-036","hq":"Barrackpore","name":"MAA MANASHA MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"Q969+9FV,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q969+9FV,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7609049,"lng":88.3688972},{"id":"BRX-037","hq":"Barrackpore","name":"Lokhnath medical hall","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7520335,"lng":88.3804461},{"id":"BRX-038","hq":"Barrackpore","name":"Life light","mobile":"","shopAddress":"","geoAddress":"27,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"27,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8304726,"lng":88.3823471},{"id":"BRX-039","hq":"Barrackpore","name":"Life Gard","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-040","hq":"Barrackpore","name":"Life Care","mobile":"","shopAddress":"","geoAddress":"towards,Khardaha,Khardaha,Presidency Division,West Bengal,700117,India","displayAddress":"towards,Khardaha,Khardaha,Presidency Division,West Bengal,700117,India","pin":"","locality":"Khardaha","lat":22.7243997,"lng":88.3746328},{"id":"BRX-041","hq":"Barrackpore","name":"L B MEDICINE","mobile":"","shopAddress":"","geoAddress":"18/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"18/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7671418,"lng":88.3729112},{"id":"BRX-042","hq":"Barrackpore","name":"KARUNAMAYEE PHARMACY","mobile":"","shopAddress":"","geoAddress":"4,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"4,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7669035,"lng":88.3805453},{"id":"BRX-043","hq":"Barrackpore","name":"Karuna Medical","mobile":"","shopAddress":"","geoAddress":"Q978+545,Cantonment,Kolkata,Kolkata,West Bengal,700120,India","displayAddress":"Q978+545,Cantonment,Kolkata,Kolkata,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.762881,"lng":88.3653588},{"id":"BRX-044","hq":"Barrackpore","name":"Kamala Medical Hall","mobile":"","shopAddress":"","geoAddress":"Q95F+8G4,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q95F+8G4,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Anandapuri","lat":22.7582809,"lng":88.3738958},{"id":"BRX-045","hq":"Barrackpore","name":"Kalyani medical hall","mobile":"","shopAddress":"","geoAddress":"Q97F+5W9,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q97F+5W9,Anandapuri,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Anandapuri","lat":22.7628778,"lng":88.3748635},{"id":"BRX-046","hq":"Barrackpore","name":"Joy Maa Tara Pharmacy","mobile":"","shopAddress":"","geoAddress":"586,Garulia,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"586,Garulia,Kolkata,Presidency Division,West Bengal,743127,India","pin":"","locality":"Barrackpore","lat":22.8157736,"lng":88.3738343},{"id":"BRX-047","hq":"Barrackpore","name":"JEEVANDEEP","mobile":"","shopAddress":"","geoAddress":"R968+4RV,Ichapur,North Barrackpur,Presidency Division,West Bengal,743144,India","displayAddress":"R968+4RV,Ichapur,North Barrackpur,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.8103533,"lng":88.3669698},{"id":"BRX-048","hq":"Barrackpore","name":"JANATA MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"P95M+GH8,Sodepur,Khardaha,Presidency Division,West Bengal,700112,India","displayAddress":"P95M+GH8,Sodepur,Khardaha,Presidency Division,West Bengal,700112,India","pin":"","locality":"Sodepur","lat":22.7087464,"lng":88.3839759},{"id":"BRX-049","hq":"Barrackpore","name":"JAGGANATH MEDICAL STORE","mobile":"","shopAddress":"","geoAddress":"16,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"16,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8302706,"lng":88.3821879},{"id":"BRX-050","hq":"Barrackpore","name":"HAZRA MEDICAL","mobile":"","shopAddress":"","geoAddress":"Shiva Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"Shiva Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Anandapuri","lat":22.7528877,"lng":88.3784623},{"id":"BRX-051","hq":"Barrackpore","name":"Gopal medical hall","mobile":"","shopAddress":"","geoAddress":"P3,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","displayAddress":"P3,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","pin":"","locality":"Sodepur","lat":22.6963377,"lng":88.3926855},{"id":"BRX-052","hq":"Barrackpore","name":"DUTTA MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"530,Rahara,Barrackpore,Presidency Division,West Bengal,700112,India","displayAddress":"530,Rahara,Barrackpore,Presidency Division,West Bengal,700112,India","pin":"","locality":"Rahara","lat":22.7189295,"lng":88.3893808},{"id":"BRX-053","hq":"Barrackpore","name":"Drug house","mobile":"","shopAddress":"","geoAddress":"410,Shyamnagar,Garshyamnagar,Presidency Division,West Bengal,743127,India","displayAddress":"410,Shyamnagar,Garshyamnagar,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8254119,"lng":88.3810035},{"id":"BRX-054","hq":"Barrackpore","name":"Gouri Sankar Medical","mobile":"9231473431","shopAddress":"Barrackpur old calcut","geoAddress":"Sitala Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"Barrackpur old calcut (Sitala Apartment,Anandapuri,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Anandapuri","lat":22.7582823,"lng":88.3736342},{"id":"BRX-055","hq":"Barrackpore","name":"Das Medical","mobile":"9007314154","shopAddress":"Talpukur","geoAddress":"102,Titagarh,Kolkata,Presidency Division,West Bengal,700108,India","displayAddress":"Talpukur (102,Titagarh,Kolkata,Presidency Division,West Bengal,700108,India)","pin":"700123","locality":"Titagarh","lat":22.7495346,"lng":88.3726651},{"id":"BRX-056","hq":"Barrackpore","name":"Apollo Pharmacy wireless para","mobile":"8232076280","shopAddress":"Barrackpur appollo clinic Wireless p","geoAddress":"321,Jaffarpur Panchanantala,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"Barrackpur appollo clinic Wireless p (321,Jaffarpur Panchanantala,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700112","locality":"Barrackpore","lat":22.7672903,"lng":88.3854353},{"id":"BRX-057","hq":"Barrackpore","name":"Blue Bells Pharmacy Apollo clinic Sodepur","mobile":"9073982308","shopAddress":"Sodpur Girja More Appolo Pha","geoAddress":"16F,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India","displayAddress":"Sodpur Girja More Appolo Pha (16F,Sodepur,Khardaha,Presidency Division,West Bengal,700115,India)","pin":"700115","locality":"Sodepur","lat":22.708759,"lng":88.3742171},{"id":"BRX-058","hq":"Barrackpore","name":"kalyani pharmacy","mobile":"","shopAddress":"","geoAddress":"21/1,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India","displayAddress":"21/1,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India","pin":"","locality":"Titagarh","lat":22.7527077,"lng":88.3782259},{"id":"BRX-059","hq":"Barrackpore","name":"reliable","mobile":"","shopAddress":"","geoAddress":"105/4,Panihati,Barrackpore,Presidency Division,West Bengal,700114,India","displayAddress":"105/4,Panihati,Barrackpore,Presidency Division,West Bengal,700114,India","pin":"","locality":"Panihati","lat":22.7001506,"lng":88.3784077},{"id":"BRX-060","hq":"Barrackpore","name":"Medipoint","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-061","hq":"Barrackpore","name":"Monoroma pharmacy","mobile":"","shopAddress":"","geoAddress":"P94R+RPR,Pansila,Panihati,Presidency Division,West Bengal,700114,India","displayAddress":"P94R+RPR,Pansila,Panihati,Presidency Division,West Bengal,700114,India","pin":"","locality":"Panihati","lat":22.7073505,"lng":88.3915267},{"id":"BRX-062","hq":"Barrackpore","name":"Sarada pharmacy","mobile":"","shopAddress":"","geoAddress":"42,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","displayAddress":"42,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","pin":"","locality":"Rahara","lat":22.7237649,"lng":88.381434},{"id":"BRX-063","hq":"Barrackpore","name":"JOY GURU PHARMACY","mobile":"","shopAddress":"","geoAddress":"364/8,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"364/8,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8305565,"lng":88.3819181},{"id":"BRX-064","hq":"Barrackpore","name":"KAMALA DRUG HOUSE","mobile":"","shopAddress":"","geoAddress":"134,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","displayAddress":"134,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.8094911,"lng":88.3720952},{"id":"BRX-065","hq":"Barrackpore","name":"DRUG LAND","mobile":"","shopAddress":"","geoAddress":"SBI Ichapore branch,,Ichapur,Presidency Division,West Bengal,743144,India","displayAddress":"SBI Ichapore branch,,Ichapur,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.8053009,"lng":88.3707245},{"id":"BRX-066","hq":"Barrackpore","name":"GOURI MEDICAL HALL","mobile":"","shopAddress":"","geoAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"M98V+Q7X,Belghoria,Kolkata,Presidency Division,West Bengal,700083,India","pin":"","locality":"Belghoria","lat":22.666855,"lng":88.3932054},{"id":"BRX-067","hq":"Barrackpore","name":"VISALLYA","mobile":"","shopAddress":"","geoAddress":"2,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"2,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Anandapuri","lat":22.7584296,"lng":88.3739003},{"id":"BRX-068","hq":"Barrackpore","name":"Uposome medical","mobile":"","shopAddress":"","geoAddress":"22/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"22/1,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7669916,"lng":88.3789915},{"id":"BRX-069","hq":"Barrackpore","name":"The Rahara medical hall","mobile":"","shopAddress":"","geoAddress":"157/69,Rahara,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"157/69,Rahara,Barrackpore,Presidency Division,West Bengal,700119,India","pin":"","locality":"Rahara","lat":22.7244845,"lng":88.3868988},{"id":"BRX-070","hq":"Barrackpore","name":"THE NOMITA PHARMACY","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-071","hq":"Barrackpore","name":"The Namita Medico","mobile":"","shopAddress":"","geoAddress":"65,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","displayAddress":"65,Ichapur,Kolkata,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.7954711,"lng":88.3683947},{"id":"BRX-072","hq":"Barrackpore","name":"TARA MAYEE PHARMACY","mobile":"","shopAddress":"","geoAddress":"165,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"165,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7680149,"lng":88.3771449},{"id":"BRX-073","hq":"Barrackpore","name":"SUSWASTHA","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7582854,"lng":88.3739085},{"id":"BRX-074","hq":"Barrackpore","name":"Susastha","mobile":"","shopAddress":"","geoAddress":"9,Rahara,Khardaha,Presidency Division,West Bengal,700119,India","displayAddress":"9,Rahara,Khardaha,Presidency Division,West Bengal,700119,India","pin":"","locality":"Khardaha","lat":22.7248608,"lng":88.3952746},{"id":"BRX-075","hq":"Barrackpore","name":"SURAKHA MEDICAL","mobile":"","shopAddress":"","geoAddress":"Q98M+PPM,Anandapuri,Barrackpur Cantonment,Presidency Division,West Bengal,700120,India","displayAddress":"Q98M+PPM,Anandapuri,Barrackpur Cantonment,Presidency Division,West Bengal,700120,India","pin":"","locality":"Anandapuri","lat":22.7668962,"lng":88.3841893},{"id":"BRX-076","hq":"Barrackpore","name":"SUJATA MEDICAL","mobile":"","shopAddress":"","geoAddress":"Q9GR+C2P,Mohan Pur,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"Q9GR+C2P,Mohan Pur,Barrackpore,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7760629,"lng":88.3900583},{"id":"BRX-077","hq":"Barrackpore","name":"Sudha Medical Hall","mobile":"","shopAddress":"","geoAddress":"51,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"51,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7376776,"lng":88.3818647},{"id":"BRX-078","hq":"Barrackpore","name":"SUDHA MEDICAL","mobile":"","shopAddress":"","geoAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","displayAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7221652,"lng":88.3736292},{"id":"BRX-079","hq":"Barrackpore","name":"Sree krishna medical stores","mobile":"","shopAddress":"","geoAddress":"25,Nimta,Kolkata,Presidency Division,West Bengal,700049,India","displayAddress":"25,Nimta,Kolkata,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6647112,"lng":88.4005242},{"id":"BRX-080","hq":"Barrackpore","name":"SREE GURU MEDICDL STORES","mobile":"","shopAddress":"","geoAddress":"37/1,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India","displayAddress":"37/1,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India","pin":"","locality":"Rahara","lat":22.7236762,"lng":88.3837314},{"id":"BRX-081","hq":"Barrackpore","name":"Sree Guru medical hall","mobile":"","shopAddress":"","geoAddress":"34,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","displayAddress":"34,Sodepur,Barrackpore,Presidency Division,West Bengal,700113,India","pin":"","locality":"Sodepur","lat":22.7043238,"lng":88.3992659},{"id":"BRX-082","hq":"Barrackpore","name":"Sree Durga medical hall","mobile":"","shopAddress":"","geoAddress":"343,Birati,Kolkata,Presidency Division,West Bengal,700051,India","displayAddress":"343,Birati,Kolkata,Presidency Division,West Bengal,700051,India","pin":"","locality":"Birati","lat":22.6626982,"lng":88.4184025},{"id":"BRX-083","hq":"Barrackpore","name":"SONU MEDICAL","mobile":"","shopAddress":"","geoAddress":"P9Rc+Rx2,Titagarh,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"P9Rc+Rx2,Titagarh,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.74213,"lng":88.372395},{"id":"BRX-084","hq":"Barrackpore","name":"Sitala pharmacy","mobile":"","shopAddress":"","geoAddress":"50, Anandapuri Rd, Anandapuri, Barrackpore, West Bengal 700122, India","displayAddress":"50, Anandapuri Rd, Anandapuri, Barrackpore, West Bengal 700122, India","pin":"","locality":"Anandapuri","lat":22.7583448,"lng":88.3738978},{"id":"BRX-085","hq":"Barrackpore","name":"SISTRY","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-086","hq":"Barrackpore","name":"SHYAMA MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"137,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"137,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7401356,"lng":88.3761547},{"id":"BRX-087","hq":"Barrackpore","name":"Sevalaya","mobile":"","shopAddress":"","geoAddress":"R9HM+VV5,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"R9HM+VV5,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","pin":"","locality":"Shyamnagar","lat":22.8295748,"lng":88.3848901},{"id":"BRX-088","hq":"Barrackpore","name":"Santiprava medical hall","mobile":"","shopAddress":"","geoAddress":"13,Sodepur,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"13,Sodepur,Kolkata,Presidency Division,West Bengal,700083,India","pin":"","locality":"Sodepur","lat":22.7003238,"lng":88.3812942},{"id":"BRX-089","hq":"Barrackpore","name":"SANJEEVANI","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7554161,"lng":88.3765921},{"id":"BRX-090","hq":"Barrackpore","name":"Saleha medicin hall","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-091","hq":"Barrackpore","name":"Saha Medical Hall","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7005411,"lng":88.3814199},{"id":"BRX-092","hq":"Barrackpore","name":"S P Medical","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-093","hq":"Barrackpore","name":"S N MEDICO","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7241656,"lng":88.3843289},{"id":"BRX-094","hq":"Barrackpore","name":"Roy pharmacy","mobile":"","shopAddress":"","geoAddress":"Barrackpore,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Barrackpore,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7615012,"lng":88.3722115},{"id":"BRX-095","hq":"Barrackpore","name":"Roy Company","mobile":"","shopAddress":"","geoAddress":"Q95F+C5J,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q95F+C5J,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7585917,"lng":88.3729073},{"id":"BRX-096","hq":"Barrackpore","name":"Romi Medical","mobile":"","shopAddress":"","geoAddress":"83,Titagarh,Titagarh,Presidency Division,West Bengal,700119,India","displayAddress":"83,Titagarh,Titagarh,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7389298,"lng":88.3789677},{"id":"BRX-097","hq":"Barrackpore","name":"Rogmukti","mobile":"","shopAddress":"","geoAddress":"Q969+8MG,,Barrackpore,Presidency Division,West Bengal,700120,India","displayAddress":"Q969+8MG,,Barrackpore,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.760931,"lng":88.3689973},{"id":"BRX-098","hq":"Barrackpore","name":"Remedy 1","mobile":"","shopAddress":"","geoAddress":"Kolkata,,Kolkata,Presidency Division,West Bengal,700120,India","displayAddress":"Kolkata,,Kolkata,Presidency Division,West Bengal,700120,India","pin":"","locality":"Barrackpore","lat":22.7582191,"lng":88.3707176},{"id":"BRX-099","hq":"Barrackpore","name":"RAHARA PHARMACY","mobile":"","shopAddress":"","geoAddress":"P9FJ+VH3,Rahara,Khardaha,Presidency Division,West Bengal,700118,India","displayAddress":"P9FJ+VH3,Rahara,Khardaha,Presidency Division,West Bengal,700118,India","pin":"","locality":"Khardaha","lat":22.7248394,"lng":88.3814084},{"id":"BRX-100","hq":"Barrackpore","name":"RADHAKRISHNA","mobile":"","shopAddress":"","geoAddress":"14,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","displayAddress":"14,Rahara,Barrackpore,Presidency Division,West Bengal,700117,India","pin":"","locality":"Rahara","lat":22.7243238,"lng":88.3794108},{"id":"BRX-101","hq":"Barrackpore","name":"Prava medical hall","mobile":"","shopAddress":"","geoAddress":"Sodepur Station Road,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","displayAddress":"Sodepur Station Road,Sodepur,Khardaha,Presidency Division,West Bengal,700110,India","pin":"","locality":"Sodepur","lat":22.7008693,"lng":88.3750944},{"id":"BRX-102","hq":"Barrackpore","name":"PRATIMA MEDICAL","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7262848,"lng":88.372442},{"id":"BRX-103","hq":"Barrackpore","name":"Pradip Medical centre","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7082677,"lng":88.3867292},{"id":"BRX-104","hq":"Barrackpore","name":"Popular Pharmacy","mobile":"","shopAddress":"","geoAddress":"8,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"8,Anandapuri,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Anandapuri","lat":22.7695085,"lng":88.3773737},{"id":"BRX-105","hq":"Barrackpore","name":"PAUL PHARMAY","mobile":"","shopAddress":"","geoAddress":"62,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"62,Anandapuri,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Anandapuri","lat":22.7576055,"lng":88.3741698},{"id":"BRX-106","hq":"Barrackpore","name":"Paul Medical hall","mobile":"","shopAddress":"","geoAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"4,Titagarh,Barrackpore,Presidency Division,West Bengal,700123,India","pin":"","locality":"Titagarh","lat":22.7501087,"lng":88.3714892},{"id":"BRX-107","hq":"Barrackpore","name":"Parthana Medicos","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":22.7954711,"lng":88.3683947},{"id":"BRX-108","hq":"Barrackpore","name":"NRG Medico","mobile":"","shopAddress":"","geoAddress":"Sodepur Government Housing Estate Block-1,Sodepur,Barrackpore,Presidency Division,West Bengal,700114,India","displayAddress":"Sodepur Government Housing Estate Block-1,Sodepur,Barrackpore,Presidency Division,West Bengal,700114,India","pin":"","locality":"Sodepur","lat":22.7007707,"lng":88.3792734},{"id":"BRX-109","hq":"Barrackpore","name":"NOMITA PHARMACY","mobile":"","shopAddress":"","geoAddress":"14/2,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"14/2,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.774844,"lng":88.3701989},{"id":"BRX-110","hq":"Barrackpore","name":"NOMITA MEDICOS","mobile":"","shopAddress":"","geoAddress":"","displayAddress":"Barrackpore, West Bengal","pin":"","locality":"Barrackpore","lat":null,"lng":null},{"id":"BRX-111","hq":"Barrackpore","name":"Niramoy -BT Road-","mobile":"","shopAddress":"","geoAddress":"5/4,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","displayAddress":"5/4,Khardaha,Barrackpore,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7221692,"lng":88.3738404},{"id":"BRX-112","hq":"Barrackpore","name":"Niramoy","mobile":"","shopAddress":"","geoAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","displayAddress":"P9CF+VGV,Khardaha,Khardaha,Presidency Division,West Bengal,700116,India","pin":"","locality":"Khardaha","lat":22.7221652,"lng":88.3736292},{"id":"BRX-113","hq":"Barrackpore","name":"New Shyama Pharmacy","mobile":"","shopAddress":"","geoAddress":"Brahmsthan,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"Brahmsthan,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7438192,"lng":88.372673},{"id":"BRX-114","hq":"Barrackpore","name":"NEW RADHAKRISHNA MEDICAL STORES","mobile":"","shopAddress":"","geoAddress":"322a,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","displayAddress":"322a,Chakraborty Para,Kolkata,Presidency Division,West Bengal,700122,India","pin":"","locality":"Barrackpore","lat":22.7671017,"lng":88.3718477},{"id":"BRX-115","hq":"Barrackpore","name":"New Mondal Pharmacy","mobile":"","shopAddress":"","geoAddress":"Q9R9+C2J,Nawabganj,Ichhapur Defence Estate,Presidency Division,West Bengal,743144,India","displayAddress":"Q9R9+C2J,Nawabganj,Ichhapur Defence Estate,Presidency Division,West Bengal,743144,India","pin":"","locality":"Ichapur","lat":22.7910912,"lng":88.3674583},{"id":"BRX-116","hq":"Barrackpore","name":"NEW MATRI MEDIACL HALL","mobile":"","shopAddress":"","geoAddress":"Block C,Panihati,Kolkata,Presidency Division,West Bengal,700114,India","displayAddress":"Block C,Panihati,Kolkata,Presidency Division,West Bengal,700114,India","pin":"","locality":"Panihati","lat":22.6994736,"lng":88.3731856},{"id":"BRX-117","hq":"Barrackpore","name":"NEW LIFE","mobile":"","shopAddress":"","geoAddress":"21,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"21,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","pin":"","locality":"Nimta","lat":22.6648079,"lng":88.4003404},{"id":"BRX-118","hq":"Barrackpore","name":"New haque medical hall","mobile":"","shopAddress":"","geoAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"15,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","pin":"","locality":"Titagarh","lat":22.7401931,"lng":88.376025},{"id":"BRX-119","hq":"Barrackpore","name":"Blue Print","mobile":"9831489649","shopAddress":"Agarpara South station road","geoAddress":"237,Agarpara,Panihati,Presidency Division,West Bengal,700109,India","displayAddress":"Agarpara South station road (237,Agarpara,Panihati,Presidency Division,West Bengal,700109,India)","pin":"700109","locality":"Agarpara","lat":22.6807055,"lng":88.3824485},{"id":"BRX-120","hq":"Barrackpore","name":"Dewan Medicale Hall","mobile":"9674644557","shopAddress":"B.T Road Khardaha, Sukchar","geoAddress":"12,Khardah,Barrackpore,Presidency Division,West Bengal,700115,India","displayAddress":"B.T Road Khardaha, Sukchar (12,Khardah,Barrackpore,Presidency Division,West Bengal,700115,India)","pin":"700115","locality":"Khardaha","lat":22.7124365,"lng":88.3731262},{"id":"BRX-121","hq":"Barrackpore","name":"Paul Medical Store","mobile":"9231558875","shopAddress":"Belghoria","geoAddress":"10 no,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Belghoria","pin":"700056","locality":"Belghoria","lat":22.6618897,"lng":88.3855567},{"id":"BRX-122","hq":"Barrackpore","name":"Dipali Medical","mobile":"8965554783","shopAddress":"Ghola","geoAddress":"191,Sodepur,Panihati,Presidency Division,West Bengal,700110,India","displayAddress":"Ghola (191,Sodepur,Panihati,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.6958116,"lng":88.3962234},{"id":"BRX-123","hq":"Barrackpore","name":"Das Medical","mobile":"9658756985","shopAddress":"Ghola bus stand","geoAddress":"MCV3+3CJ,Sodepur,Panihati,Presidency Division,West Bengal,700111,India","displayAddress":"Ghola bus stand (MCV3+3CJ,Sodepur,Panihati,Presidency Division,West Bengal,700111,India)","pin":"700110","locality":"Sodepur","lat":22.6927362,"lng":88.4034222},{"id":"BRX-124","hq":"Barrackpore","name":"Bhadra Medicine","mobile":"9886645668","shopAddress":"Ghola Panihati HB","geoAddress":"3,Sodepur,Panihati,Presidency Division,West Bengal,700110,India","displayAddress":"Ghola Panihati HB (3,Sodepur,Panihati,Presidency Division,West Bengal,700110,India)","pin":"700110","locality":"Sodepur","lat":22.6964281,"lng":88.3937157},{"id":"BRX-125","hq":"Barrackpore","name":"Kepi Pharmacy Titaghar","mobile":"9856325485","shopAddress":"Titaghar","geoAddress":"6,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India","displayAddress":"Titaghar (6,Titagarh,Barrackpore,Presidency Division,West Bengal,700119,India)","pin":"700119","locality":"Titagarh","lat":22.7386116,"lng":88.3697515},{"id":"BRX-126","hq":"Barrackpore","name":"Priyanka Medical","mobile":"7797809143","shopAddress":"Sodpur Desbondhu Nagar","geoAddress":"477,Sodepur,Kolkata,Presidency Division,West Bengal,700114,India","displayAddress":"Sodpur Desbondhu Nagar (477,Sodepur,Kolkata,Presidency Division,West Bengal,700114,India)","pin":"700110","locality":"Sodepur","lat":22.7006748,"lng":88.3791203},{"id":"BRX-127","hq":"Barrackpore","name":"Kepi Pharma","mobile":"9632544785","shopAddress":"Barrackpore Feeder Road","geoAddress":"Q95C+64H,,Barrackpore,Presidency Division,West Bengal,700123,India","displayAddress":"Barrackpore Feeder Road (Q95C+64H,,Barrackpore,Presidency Division,West Bengal,700123,India)","pin":"700123","locality":"Barrackpore","lat":22.7580757,"lng":88.3703589},{"id":"BRX-128","hq":"Barrackpore","name":"Beetle Care Pharmacy","mobile":"7031946013","shopAddress":"Old Nimta Road","geoAddress":"18/B1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Old Nimta Road (18/B1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6666705,"lng":88.3855573},{"id":"BRX-129","hq":"Barrackpore","name":"Verma Health Care","mobile":"9330435901","shopAddress":"Belghoria Nimta","geoAddress":"26,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Belghoria Nimta (26,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6666462,"lng":88.3855732},{"id":"BRX-130","hq":"Barrackpore","name":"Renuka Medical Hall","mobile":"9866324486","shopAddress":"Ramkrishna mission Road","geoAddress":"","displayAddress":"Ramkrishna mission Road","pin":"700056","locality":"Barrackpore","lat":22.6610997,"lng":88.3927951},{"id":"BRX-131","hq":"Barrackpore","name":"Medigate","mobile":"9433016688","shopAddress":"B T Road Talpukur","geoAddress":"2, Barrackpore Trunk Rd,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India","displayAddress":"B T Road Talpukur (2, Barrackpore Trunk Rd,Titagarh,Kolkata,Presidency Division,West Bengal,700123,India)","pin":"700123","locality":"Titagarh","lat":22.7493408,"lng":88.3722409},{"id":"BRX-132","hq":"Barrackpore","name":"Sustha jeevan pharmacy","mobile":"7595873700","shopAddress":"Kalyani express way","geoAddress":"East side of,Babanpur,Kolkata,Presidency Division,West Bengal,743122,India","displayAddress":"Kalyani express way (East side of,Babanpur,Kolkata,Presidency Division,West Bengal,743122,India)","pin":"700112","locality":"Barrackpore","lat":22.7826712,"lng":88.3885181},{"id":"BRX-133","hq":"Barrackpore","name":"Anita Medical Hall","mobile":"8240992038","shopAddress":"Old Nimta Road","geoAddress":"SHOP NO. 2,Nandan Nagar,Kolkata,Presidency Division,West Bengal,700083,India","displayAddress":"Old Nimta Road (SHOP NO. 2,Nandan Nagar,Kolkata,Presidency Division,West Bengal,700083,India)","pin":"700083","locality":"Nimta","lat":22.6666395,"lng":88.393804},{"id":"BRX-134","hq":"Barrackpore","name":"Living Healthy","mobile":"8552248866","shopAddress":"Belghoria near A.K Medical","geoAddress":"73,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"Belghoria near A.K Medical (73,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6721416,"lng":88.3806445},{"id":"BRX-135","hq":"Barrackpore","name":"Shyama Medical Hall","mobile":"9038564001","shopAddress":"8, Umesh Mukherjee Road Belghoria","geoAddress":"8/1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India","displayAddress":"8, Umesh Mukherjee Road Belghoria (8/1,Belghoria,Kolkata,Presidency Division,West Bengal,700056,India)","pin":"700056","locality":"Belghoria","lat":22.6617893,"lng":88.3854164},{"id":"BRX-136","hq":"Barrackpore","name":"Sarada Nursing Home Pharmacy wareless more","mobile":"7003747642","shopAddress":"Barrackpur wareless more","geoAddress":"ROYAL PARK,Patulia,Kolkata,Presidency Division,West Bengal,700121,India","displayAddress":"Barrackpur wareless more (ROYAL PARK,Patulia,Kolkata,Presidency Division,West Bengal,700121,India)","pin":"700120","locality":"Barrackpore","lat":22.7656954,"lng":88.3884513},{"id":"BRX-137","hq":"Barrackpore","name":"True Care ( Maa Sarada Pharmacy)","mobile":"7003351176","shopAddress":"Sodpur H.B Nataghar","geoAddress":"Holding no.199, Natagarh Main Road, Ground Floor P.O. Natagarh,Sodepur,Panihati,Dist,West Bengal,700110,India","displayAddress":"Sodpur H.B Nataghar (Holding no.199, Natagarh Main Road, Ground Floor P.O. Natagarh,Sodepur,Panihati,Dist,West Bengal,700110,India)","pin":"700113","locality":"Sodepur","lat":22.7017197,"lng":88.39554},{"id":"BRX-138","hq":"Barrackpore","name":"Metrodora Chemist Nimta","mobile":"8965321456","shopAddress":"Belghoria Padmapukur nimta","geoAddress":"76/89,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"Belghoria Padmapukur nimta (76/89,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Belghoria","lat":22.6628886,"lng":88.4063747},{"id":"BRX-139","hq":"Barrackpore","name":"Drug Land Chemist","mobile":"9330975633","shopAddress":"Belghoria Padmapukur","geoAddress":"Saaj Tower,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"Belghoria Padmapukur (Saaj Tower,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Belghoria","lat":22.6630775,"lng":88.4058162},{"id":"BRX-140","hq":"Barrackpore","name":"MEDPLUS MB Road Padmapukur","mobile":"7605097725","shopAddress":"Belghoria Nimta Padmapukur","geoAddress":"MC73+8RG,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"Belghoria Nimta Padmapukur (MC73+8RG,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Belghoria","lat":22.6633054,"lng":88.4045434},{"id":"BRX-141","hq":"Barrackpore","name":"Living Healthy Nimta","mobile":"9836855112","shopAddress":"M.B. Road Nimta Padmapukur","geoAddress":"MC73+8QX,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"M.B. Road Nimta Padmapukur (MC73+8QX,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Nimta","lat":22.6632998,"lng":88.4045157},{"id":"BRX-142","hq":"Barrackpore","name":"Get Well Soon Pharmacy","mobile":"9874780807","shopAddress":"Sodpur Girja More","geoAddress":"traffic more,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India","displayAddress":"Sodpur Girja More (traffic more,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India)","pin":"700111","locality":"Sodepur","lat":22.7036119,"lng":88.374516},{"id":"BRX-143","hq":"Barrackpore","name":"Sterling Pharmacy","mobile":"9652354128","shopAddress":"Sodpur Girja more","geoAddress":"17,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India","displayAddress":"Sodpur Girja more (17,Sodepur,Kolkata,Presidency Division,West Bengal,700115,India)","pin":"700111","locality":"Sodepur","lat":22.7036117,"lng":88.374465},{"id":"BRX-144","hq":"Barrackpore","name":"M/S Jeebandeep","mobile":"9339149429","shopAddress":"Khardah","geoAddress":"Regent Park,Rahara,Khardaha,Presidency Division,West Bengal,700118,India","displayAddress":"Khardah","pin":"700115","locality":"Khardaha","lat":22.7239321,"lng":88.3868694},{"id":"BRX-145","hq":"Barrackpore","name":"Panacea Medicine Store","mobile":"9835214756","shopAddress":"Ichapur, Store bazar","geoAddress":"HOLDING NO-146,GHOSH PARA ROAD, STORE BAZAR,WARD NO-6,P.O-ICHAPUR, P.S,Noapara,Kolkata,Presidency Division,West Bengal,743144,India","displayAddress":"Ichapur, Store bazar (HOLDING NO-146,GHOSH PARA ROAD, STORE BAZAR,WARD NO-6,P.O-ICHAPUR, P.S,Noapara,Kolkata,Presidency Division,West Bengal,743144,India)","pin":"743144","locality":"Ichapur","lat":22.8059951,"lng":88.3708364},{"id":"BRX-146","hq":"Barrackpore","name":"Medicine House","mobile":"8565552266","shopAddress":"Shyamnagar , Ghosh para Road","geoAddress":"R9HJ+V4W,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"Shyamnagar , Ghosh para Road (R9HJ+V4W,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8297618,"lng":88.380404},{"id":"BRX-147","hq":"Barrackpore","name":"The Medicine World","mobile":"9285366895","shopAddress":"Shyamnagar K.P road","geoAddress":"169,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"Shyamnagar K.P road (169,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8377983,"lng":88.3905991},{"id":"BRX-148","hq":"Barrackpore","name":"MedPlus","mobile":"8965332214","shopAddress":"245/1 East K.P Road Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"245/1 East K.P Road Shyamnagar (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378065,"lng":88.3922735},{"id":"BRX-149","hq":"Barrackpore","name":"M/S, Lokenath Medical Hall","mobile":"9632512478","shopAddress":"244/1 East Kapte Road","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"244/1 East Kapte Road (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.837813,"lng":88.3922833},{"id":"BRX-150","hq":"Barrackpore","name":"Dey Pharmacy","mobile":"8963511239","shopAddress":"65/1/1, East Kaptey Road","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"65/1/1, East Kaptey Road (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378234,"lng":88.3922776},{"id":"BRX-151","hq":"Barrackpore","name":"Sabitry Medical","mobile":"9865231455","shopAddress":"Nehuru market Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India","displayAddress":"Nehuru market Shyamnagar (Nehru Market,Shyamnagar,Bhatpara,Presidency Division,West Bengal,743127,India)","pin":"742137","locality":"Shyamnagar","lat":22.8378612,"lng":88.3922704},{"id":"BRX-152","hq":"Barrackpore","name":"Mesars S.S Medico","mobile":"9062321453","shopAddress":"123/7, Kaptey para , Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"123/7, Kaptey para , Shyamnagar (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378539,"lng":88.3923398},{"id":"BRX-153","hq":"Barrackpore","name":"M/S Life care pharmacy","mobile":"8965236542","shopAddress":"123/7, East kapty para Road, Shyamnagar","geoAddress":"Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India","displayAddress":"123/7, East kapty para Road, Shyamnagar (Nehru Market,Shyamnagar,Kolkata,Presidency Division,West Bengal,743127,India)","pin":"743127","locality":"Shyamnagar","lat":22.8378611,"lng":88.3923471},{"id":"BRX-154","hq":"Barrackpore","name":"Mamata Medical Hall","mobile":"9830274881","shopAddress":"B H. 44/1/7, M.B Road , Birati","geoAddress":"588,Birati,North Dumdum,Presidency Division,West Bengal,700051,India","displayAddress":"B H. 44/1/7, M.B Road , Birati (588,Birati,North Dumdum,Presidency Division,West Bengal,700051,India)","pin":"700051","locality":"Birati","lat":22.6634396,"lng":88.4249596},{"id":"BRX-155","hq":"Barrackpore","name":"Sunanda Pharmacy","mobile":"9836440488","shopAddress":"Swami Vivekanand Road, Nimta , Birati station","geoAddress":"1/2,Birati,North Dumdum,Presidency Division,West Bengal,700051,India","displayAddress":"Swami Vivekanand Road, Nimta , Birati station (1/2,Birati,North Dumdum,Presidency Division,West Bengal,700051,India)","pin":"700051","locality":"Nimta","lat":22.6628835,"lng":88.4249568},{"id":"BRX-156","hq":"Barrackpore","name":"Mahua Pharmacy","mobile":"9865214358","shopAddress":"114, Barasath Road , Barrackpur road near Apollo clinic","geoAddress":"Apollo Clinic,Chakraborty Para,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"114, Barasath Road , Barrackpur road near Apollo clinic (Apollo Clinic,Chakraborty Para,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Barrackpore","lat":22.767054,"lng":88.3832907},{"id":"BRX-157","hq":"Barrackpore","name":"Sarada Pharmacy","mobile":"9231473431","shopAddress":"114, Barasath Road, Barrackpur","geoAddress":"38/113,Titagarh,Barrackpore,Presidency Division,West Bengal,700122,India","displayAddress":"114, Barasath Road, Barrackpur (38/113,Titagarh,Barrackpore,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Titagarh","lat":22.7668983,"lng":88.3835591},{"id":"BRX-158","hq":"Barrackpore","name":"Medicine point","mobile":"6291984165","shopAddress":"103/2, Barrackpore - Barasat Rd, Nona Chandanpukur, Anandapuri","geoAddress":"Apollo Clinic Barrackpore-Barasat Rd,Jaffarpur Panchanantala,Barrackpur Cantonment,Presidency Division,West Bengal,700122,India","displayAddress":"103/2, Barrackpore - Barasat Rd, Nona Chandanpukur, Anandapuri (Apollo Clinic Barrackpore-Barasat Rd,Jaffarpur Panchanantala,Barrackpur Cantonment,Presidency Division,West Bengal,700122,India)","pin":"700122","locality":"Anandapuri","lat":22.767294,"lng":88.3851595},{"id":"BRX-159","hq":"Barrackpore","name":"Dhanwantari Chemist","mobile":"9748740369","shopAddress":"98/28, S.N. Banerjee Road","geoAddress":"LABANYA APARTMENT,,Kolkata,Presidency Division,West Bengal,700120,India","displayAddress":"98/28, S.N. Banerjee Road (LABANYA APARTMENT,,Kolkata,Presidency Division,West Bengal,700120,India)","pin":"700120","locality":"Barrackpore","lat":22.7614002,"lng":88.3693719},{"id":"BRX-160","hq":"Barrackpore","name":"Frankross khardah","mobile":"8334077777","shopAddress":"Khardah station Road 43/28/1, I C road Rahara","geoAddress":"76/29,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India","displayAddress":"Khardah station Road 43/28/1, I C road Rahara (76/29,Rahara,Barrackpore,Presidency Division,West Bengal,700118,India)","pin":"700118","locality":"Khardaha","lat":22.7237667,"lng":88.3813928},{"id":"BRX-161","hq":"Barrackpore","name":"Sanvee Drugland","mobile":"9830894903","shopAddress":"Kallyan Nagar","geoAddress":"P98Q+X8F,Rahara,Kolkata,Kolkata,West Bengal,700112,India","displayAddress":"Kallyan Nagar (P98Q+X8F,Rahara,Kolkata,Kolkata,West Bengal,700112,India)","pin":"700112","locality":"Rahara","lat":22.7174898,"lng":88.3882383},{"id":"BRX-162","hq":"Barrackpore","name":"Matri Medical Hall","mobile":"9874293528","shopAddress":"133/2, K.K. Ram Das Road Nimta","geoAddress":"51,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India","displayAddress":"133/2, K.K. Ram Das Road Nimta (51,Nimta,North Dumdum,Presidency Division,West Bengal,700049,India)","pin":"700049","locality":"Nimta","lat":22.6670978,"lng":88.4094028},{"id":"BRX-163","hq":"Barrackpore","name":"Prasadji Medical Point","mobile":"9147379833","shopAddress":"Raja Super Market Titagarh","geoAddress":"P9Rc+Rx2,Titagarh,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India","displayAddress":"Raja Super Market Titagarh (P9Rc+Rx2,Titagarh,Titagarh,Kolkata,Presidency Division,West Bengal,700119,India)","pin":"700119","locality":"Titagarh","lat":22.7421564,"lng":88.3724609}];
 
     const LOCALITY_CENTERS = {
       ALL: { lat: 22.7420, lng: 88.3820, label: 'Barrackpore Central Zone' },
@@ -1003,29 +735,6 @@
       Agarpara: { lat: 22.6815, lng: 88.3880, label: 'Agarpara' },
       Birati: { lat: 22.6630, lng: 88.4220, label: 'Birati' }
     };
-
-    const SHOWCASE_STEPS = [
-      {
-        kicker: '01 / 04 • LIVE LOCATION & TERRITORY',
-        title: 'Locate nearby <span>Brexpil</span> partner chemists in seconds',
-        desc: 'Track your live GPS position or pick a Barrackpore locality to see mapped partner pharmacies ranked by distance, view contact numbers, and launch turn-by-turn Google Maps directions.'
-      },
-      {
-        kicker: '02 / 04 • RADIUS & LOCALITY FILTERING',
-        title: 'Filter by <span>2 km, 5 km, or 10 km</span> around you',
-        desc: 'Narrow down 154 GPS-verified outlets across Sodepur, Khardaha, Titagarh, Belghoria, Shyamnagar, and Barrackpore Town with instant search by shop name, road, or PIN code.'
-      },
-      {
-        kicker: '03 / 04 • DIRECT CALL & ROUTE PREVIEW',
-        title: 'Verify availability and <span>navigate in one tap</span>',
-        desc: 'Tap any numbered map pin or pharmacy card to preview its straight-line route, call available shop phone numbers directly, or open turn-by-turn navigation in Google Maps.'
-      },
-      {
-        kicker: '04 / 04 • EXCEL-DRIVEN UPDATES',
-        title: 'Built directly from your <span>Brexpil</span> Excel sheet',
-        desc: 'Powered by your Barrackpore HQ spreadsheet—and ready for live browser previews whenever you upload an updated .xlsx or .csv file.'
-      }
-    ];
 
     let userLat = LOCALITY_CENTERS.ALL.lat;
     let userLng = LOCALITY_CENTERS.ALL.lng;
@@ -1094,11 +803,6 @@
       const phoneOnly = document.getElementById('chkPhoneOnly').checked;
       const includeUnmapped = document.getElementById('chkIncludeUnmapped').checked;
 
-      const totalCount = CHEMISTS.length;
-      const mappedTotal = CHEMISTS.filter(c => c.lat !== null && c.lng !== null).length;
-      document.getElementById('statTotal').textContent = totalCount;
-      document.getElementById('statMapped').textContent = mappedTotal;
-
       let enriched = CHEMISTS.map(c => {
         const hasCoords = c.lat !== null && c.lng !== null;
         const dist = hasCoords ? haversineKm(userLat, userLng, c.lat, c.lng) : null;
@@ -1126,7 +830,6 @@
         return a.name.localeCompare(b.name);
       });
 
-      document.getElementById('statVisible').textContent = filtered.length;
       document.getElementById('listCount').textContent = `${filtered.length} shown`;
 
       markersLayer.clearLayers();
@@ -1163,7 +866,7 @@
       const listEl = document.getElementById('chemistList');
       if (filtered.length === 0) {
         listEl.innerHTML = `
-          <div class="chemist-card" style="text-align:center;padding:20px 14px;">
+          <div class="chemist-card" style="text-align:center;padding:22px 14px;">
             <div class="chemist-title">No chemists match current filters</div>
             <div class="chemist-meta" style="margin-top:6px;">Try expanding the distance radius to 10 km or All, or clear your search text.</div>
           </div>`;
@@ -1248,7 +951,6 @@
       `;
 
       document.getElementById('detailSheet').classList.add('open');
-      setShowcaseStep(2);
       renderApp();
     }
 
@@ -1287,7 +989,6 @@
           selectedChemistId = null;
           banner.classList.remove('error');
           statusText.textContent = `Live GPS active (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
-          setShowcaseStep(0);
           renderApp();
         },
         err => {
@@ -1312,7 +1013,6 @@
       const banner = document.getElementById('statusBanner');
       banner.classList.remove('error');
       document.getElementById('statusText').textContent = `Reference point: ${center.label}`;
-      setShowcaseStep(1);
       renderApp();
     });
 
@@ -1322,7 +1022,6 @@
       e.target.classList.add('active');
       maxRadiusKm = Number(e.target.dataset.km);
       selectedChemistId = null;
-      setShowcaseStep(1);
       renderApp();
     });
 
@@ -1332,22 +1031,6 @@
     });
     document.getElementById('chkPhoneOnly').addEventListener('change', renderApp);
     document.getElementById('chkIncludeUnmapped').addEventListener('change', renderApp);
-
-    function setShowcaseStep(idx) {
-      const step = SHOWCASE_STEPS[idx] || SHOWCASE_STEPS[0];
-      document.getElementById('stepKicker').textContent = step.kicker;
-      document.getElementById('heroTitle').innerHTML = step.title;
-      document.getElementById('heroDesc').textContent = step.desc;
-      document.querySelectorAll('.step-bar').forEach((bar, i) => {
-        bar.classList.toggle('active', i === idx);
-      });
-    }
-
-    document.getElementById('stepBars').addEventListener('click', e => {
-      if (e.target.dataset.step !== undefined) {
-        setShowcaseStep(Number(e.target.dataset.step));
-      }
-    });
 
     document.getElementById('excelUpload').addEventListener('change', e => {
       const file = e.target.files[0];
@@ -1400,7 +1083,6 @@
           if (parsed.length > 0) {
             CHEMISTS = parsed;
             selectedChemistId = null;
-            setShowcaseStep(3);
             document.getElementById('statusText').textContent = `Loaded ${parsed.length} rows from ${file.name}`;
             renderApp();
           }
