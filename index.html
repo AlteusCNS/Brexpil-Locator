@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brexpil • Pharmacy Finder — Barrackpore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #091d1c;
+      --bg-teal: #0e2e2c;
+      --bg-card-dark: rgba(16, 48, 45, 0.72);
+      --border-dark: rgba(60, 224, 160, 0.22);
+      --accent-mint: #3ce0a0;
+      --accent-emerald: #0f7657;
+      --accent-emerald-dark: #0a563f;
+      --text-light: #f2fbf8;
+      --text-muted-dark: #9bc3b7;
+
+      --phone-bg: #f4faf7;
+      --phone-surface: #ffffff;
+      --phone-border: #dcece5;
+      --phone-text: #102a25;
+      --phone-subtext: #56736b;
+      --badge-green-bg: #dff7ec;
+      --badge-green-text: #0c6b4d;
+      --badge-amber-bg: #fef3c7;
+      --badge-amber-text: #92400e;
+      --badge-red-bg: #fee2e2;
+      --badge-red-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #133c39 0%, #091d1c 55%, #061312 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .radar-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(60, 224, 160, 0.08);
+      top: 50%;
+      left: 24%;
+      transform: translate(-50%, -50%);
+    }
+    .radar-ring.r1 { width: 360px; height: 360px; }
+    .radar-ring.r2 { width: 640px; height: 640px; }
+    .radar-ring.r3 { width: 960px; height: 960px; }
+    .radar-ring.r4 { width: 1320px; height: 1320px; }
+
+    .layout-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      padding: 32px 36px;
+      align-items: center;
+    }
+
+    .showcase-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding-right: 12px;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-wrap {
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-logo-wrap img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-pill {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-mint);
+      background: rgba(60, 224, 160, 0.12);
+      border: 1px solid rgba(60, 224, 160, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .step-kicker {
+      font-size: 12
